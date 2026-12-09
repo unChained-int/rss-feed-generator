@@ -8,131 +8,7 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>Python Security Feed Aggregator</generator>
     <language>en</language>
-    <lastBuildDate>Wed, 09 Dec 2026 02:19:23 +0000</lastBuildDate>
-    <item>
-      <title>Law enforcement dismantle cocaine network from Ecuador to Europe</title>
-      <link>https://www.europol.europa.eu/media-press/newsroom/news/law-enforcement-dismantle-cocaine-network-ecuador-to-europe</link>
-      <description>An international investigation supported by Europol and Eurojust has dismantled a criminal network suspected of importing cocaine into Europe from Ecuador and other Latin American countries. Investigators link the network to large quantities of seized cocaine, including a recent seizure of over 750 kilos in Antwerp, Belgium.</description>
-      <guid isPermaLink="false">https://www.europol.europa.eu/media-press/newsroom/news/law-enforcement-dismantle-cocaine-network-ecuador-to-europe</guid>
-      <category>Cybersecurity Policy &amp; Governance</category>
-      <category>Cybersecurity</category>
-      <comments>Score: 7.39</comments>
-      <pubDate>Wed, 09 Dec 2026 00:19:23 +0000</pubDate>
-    </item>
-    <item>
-      <title>Why the HashiCorp breach is more dangerous than a source-code compromise</title>
-      <link>https://www.csoonline.com/article/4257890/why-the-hashicorp-breach-is-more-dangerous-than-a-source-code-compromise.html</link>
-      <description>&lt;div id="remove_no_follow"&gt;
-		&lt;div class="grid grid--cols-10@md grid--cols-8@lg article-column "&gt;
-					  &lt;div class="col-12 col-10@md col-6@lg col-start-3@lg"&gt;
-						&lt;div class="article-column__content"&gt;
-&lt;section class="wp-block-bigbite-multi-title"&gt;&lt;div class="container"&gt;&lt;/div&gt;&lt;/section&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Attackers have compromised two automated accounts belonging to HashiCorp and used them to steal credentials from the company’s software development and release infrastructure, potentially putting users of Terraform, Vault, and other products at risk.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The attackers used the accounts to push malicious branches containing credential-stealing GitHub Actions workflows and Go tests to 12 HashiCorp repositories, according to application security firm Aikido Security.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;“These credentials are what an actor needs to build, sign and publish a release,” Aikido researchers explained in a blog &lt;a href="https://www.aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk"&gt;post&lt;/a&gt;. “Until HashiCorp confirms that exposed credentials have been rotated and the compromise remediated, hold off on new releases of affected projects.”&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The compromised repositories included those for HashiCorp Vault, Packer, the developer portal, and Terraform providers for AWS, Google Cloud, and Microsoft Azure. Aikido also found evidence suggesting that the HCP Terraform provider was affected.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The researchers added that Aikido did not find any malicious code in any default or release branch, published release, or production deployment of HashiCorp’s developer website at the time of its investigation. The theft, however, leaves future releases potentially exposed.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;HashiCorp &lt;a href="https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844" rel="noopener" target="_blank"&gt;acknowledged&lt;/a&gt; suspicious activity involving its continuous integration (CI) systems on December 5 and said it was investigating potential unauthorized access to credentials used in its build, signing, and distribution processes. The company has restricted new software releases as a precaution while it investigates and rotates potentially affected credentials.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;“Temporarily avoid automated upgrades of Terraform, providers, and other HashiCorp software while we complete our investigation and rotate potentially affected signing credentials,” the company advised.&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;&lt;a&gt;&lt;/a&gt;Compromised bots became exfiltration agents&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;According to Aikido, the attackers used two HashiCorp bot accounts, “hc-github-team-secure-vault-core” and “hashibot-web,” to push temporary branches to the said repositories.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The branches contained GitHub Actions workflows and Go test files designed to harvest secrets and cloud identity tokens available to the repositories’ CI/CD environments. The malicious workflows were posing as routine development tasks, with names such as “docs-check” and “docs-link-check,” and were configured to execute when their respective branches were pushed.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Where the workflows could not access the desired credentials, the attackers opened pull requests containing malicious Go tests to trigger the repositories’ own testing pipelines.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Aikido found proof of credentials leaving the CI/CD environments of at least six repositories. The stolen information included AWS and Azure cloud credentials, GitHub tokens, Artifactory publishing credentials, a Terraform Registry synchronization token, and credentials for Signore, HashiCorp’s internal signing service.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The attackers also obtained a &lt;a href="https://www.csoonline.com/article/4160853/hackers-exploit-vercels-trust-in-ai-integration.html"&gt;Vercel API&lt;/a&gt; token and associated credentials from the developer portal repository. These could potentially allow them to redeploy HashiCorp’s developer website, which hosts download links and installation instructions for its products.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Most of the malicious branches were subsequently deleted, and the associated pull requests were closed within minutes. Aikido also found instances where stolen credentials were exposed through AI job logs, including values encoded in hexadecimal to evade GitHub’s automatic secret masking.&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;&lt;a&gt;&lt;/a&gt;Stolen signing keys put future releases at risk&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Terraform verifies provider signatures and checksums during installation. However, the theft of release-signing credentials means an attacker could potentially sign a malicious release with credentials that would otherwise be trusted by users.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The stolen Artifactory and Terraform Registry tokens could also help an attacker publish malicious build artifacts and distribute compromised provider releases through established channels.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Aikido warned that the signing credentials alone should no longer be considered sufficient proof of authenticity for new releases until rotation is confirmed. Existing Terraform lock files, meanwhile, retain checksums for previously selected provider versions and can help protect users against unintended changes.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The researchers recommended that users pin exact versions of affected Terraform providers, Vault, and Consul, retain their “.terraform.lock.hcl” files, and temporarily suspend automatic upgrades.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;“Hold off on new releases and do not copy install commands from a web page without checking them against another source,” the researchers warned, adding “Check published checksums before installing HashiCorp packages and only use packages published prior to 5 December.”&lt;/p&gt;
-&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;</description>
-      <guid isPermaLink="false">https://www.csoonline.com/article/4257890/why-the-hashicorp-breach-is-more-dangerous-than-a-source-code-compromise.html</guid>
-      <category>Cybersecurity</category>
-      <comments>Score: 7.42</comments>
-      <pubDate>Tue, 08 Dec 2026 11:15:26 +0000</pubDate>
-    </item>
-    <item>
-      <title>Dell security advisory (AV26-1213)</title>
-      <link>https://cyber.gc.ca/en/alerts-advisories/dell-security-advisory-av26-1213</link>
-      <description>No description available</description>
-      <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/dell-security-advisory-av26-1213</guid>
-      <category>Cybersecurity Policy &amp; Governance</category>
-      <category>Cybersecurity</category>
-      <comments>Score: 7.48</comments>
-      <pubDate>Mon, 30 Nov 2026 14:18:03 +0000</pubDate>
-    </item>
-    <item>
-      <title>[Control systems] ABB security advisory (AV26-1215)</title>
-      <link>https://cyber.gc.ca/en/alerts-advisories/control-systems-abb-security-advisory-av26-1215</link>
-      <description>No description available</description>
-      <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/control-systems-abb-security-advisory-av26-1215</guid>
-      <category>Cybersecurity Policy &amp; Governance</category>
-      <category>Cybersecurity</category>
-      <comments>Score: 7.48</comments>
-      <pubDate>Mon, 30 Nov 2026 15:07:51 +0000</pubDate>
-    </item>
+    <lastBuildDate>Wed, 09 Dec 2026 16:04:10 +0000</lastBuildDate>
     <item>
       <title>19 arrested in EUR 153 million fuel fraud crackdown</title>
       <link>https://www.europol.europa.eu/media-press/newsroom/news/19-arrested-in-eur-153-million-fuel-fraud-crackdown</link>
@@ -141,27 +17,17 @@
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
       <comments>Score: 7.51</comments>
-      <pubDate>Wed, 09 Dec 2026 00:19:23 +0000</pubDate>
+      <pubDate>Wed, 09 Dec 2026 14:04:10 +0000</pubDate>
     </item>
     <item>
-      <title>Law enforcement follow crypto money trail behind billion-euro illegal streaming industry</title>
-      <link>https://www.europol.europa.eu/media-press/newsroom/news/law-enforcement-follow-crypto-money-trail-behind-billion-euro-illegal-streaming-industry</link>
-      <description>Police from 11 countries have joined forces to go after the money behind Europe's illegal streaming industry, tracing cryptocurrency payments used to finance criminal networks profiting from digital piracy.During a five-day operation coordinated by Europol in Seville, Spain, from 16 to 20 November 2026, investigators worked with cryptocurrency industry to identify the financial networks behind illegal IPTV services.The operation resulted...</description>
-      <guid isPermaLink="false">https://www.europol.europa.eu/media-press/newsroom/news/law-enforcement-follow-crypto-money-trail-behind-billion-euro-illegal-streaming-industry</guid>
+      <title>New EU-wide system helps police identify suspects known across borders</title>
+      <link>https://www.europol.europa.eu/media-press/newsroom/news/new-eu-wide-system-helps-police-identify-suspects-known-across-borders</link>
+      <description>Today marks the launch of the European Police Record Index System (EPRIS), a new tool enabling law enforcement authorities across the European Union to search the police record indexes of other Member States in a single search.Enabled by Europol, the system replaces the need for time-consuming manual requests to individual Member States to establish whether they hold police records on...</description>
+      <guid isPermaLink="false">https://www.europol.europa.eu/media-press/newsroom/news/new-eu-wide-system-helps-police-identify-suspects-known-across-borders</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
       <comments>Score: 7.52</comments>
-      <pubDate>Wed, 09 Dec 2026 00:19:23 +0000</pubDate>
-    </item>
-    <item>
-      <title>Operation OPSON XV dismantles food fraud networks, seizing EUR 79 million in counterfeit products</title>
-      <link>https://www.europol.europa.eu/media-press/newsroom/news/operation-opson-xv-dismantles-food-fraud-networks-seizing-eur-79-million-in-counterfeit-products</link>
-      <description>Operation OPSON XV, which ran from December 2025 to May 2026, involved 57 countries across several continents. Authorities conducted 17 071 inspections, leading to 79 arrests, 428 individuals reported to judicial authorities, and the disruption of 18 organised crime groups.Key findings from OPSON XVThe most commonly counterfeit or substandard products are meat and related products, alcoholic beverages, as well as...</description>
-      <guid isPermaLink="false">https://www.europol.europa.eu/media-press/newsroom/news/operation-opson-xv-dismantles-food-fraud-networks-seizing-eur-79-million-in-counterfeit-products</guid>
-      <category>Cybersecurity Policy &amp; Governance</category>
-      <category>Cybersecurity</category>
-      <comments>Score: 7.52</comments>
-      <pubDate>Wed, 09 Dec 2026 00:19:23 +0000</pubDate>
+      <pubDate>Wed, 09 Dec 2026 14:04:10 +0000</pubDate>
     </item>
     <item>
       <title>Fake carriers, real losses: organised crime exploits Europe's freight platforms</title>
@@ -171,7 +37,27 @@
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
       <comments>Score: 7.52</comments>
-      <pubDate>Wed, 09 Dec 2026 00:19:23 +0000</pubDate>
+      <pubDate>Wed, 09 Dec 2026 14:04:10 +0000</pubDate>
+    </item>
+    <item>
+      <title>Law enforcement follow crypto money trail behind billion-euro illegal streaming industry</title>
+      <link>https://www.europol.europa.eu/media-press/newsroom/news/law-enforcement-follow-crypto-money-trail-behind-billion-euro-illegal-streaming-industry</link>
+      <description>Police from 11 countries have joined forces to go after the money behind Europe's illegal streaming industry, tracing cryptocurrency payments used to finance criminal networks profiting from digital piracy.During a five-day operation coordinated by Europol in Seville, Spain, from 16 to 20 November 2026, investigators worked with cryptocurrency industry to identify the financial networks behind illegal IPTV services.The operation resulted...</description>
+      <guid isPermaLink="false">https://www.europol.europa.eu/media-press/newsroom/news/law-enforcement-follow-crypto-money-trail-behind-billion-euro-illegal-streaming-industry</guid>
+      <category>Cybersecurity Policy &amp; Governance</category>
+      <category>Cybersecurity</category>
+      <comments>Score: 7.52</comments>
+      <pubDate>Wed, 09 Dec 2026 14:04:10 +0000</pubDate>
+    </item>
+    <item>
+      <title>Operation OPSON XV dismantles food fraud networks, seizing EUR 79 million in counterfeit products</title>
+      <link>https://www.europol.europa.eu/media-press/newsroom/news/operation-opson-xv-dismantles-food-fraud-networks-seizing-eur-79-million-in-counterfeit-products</link>
+      <description>Operation OPSON XV, which ran from December 2025 to May 2026, involved 57 countries across several continents. Authorities conducted 17 071 inspections, leading to 79 arrests, 428 individuals reported to judicial authorities, and the disruption of 18 organised crime groups.Key findings from OPSON XVThe most commonly counterfeit or substandard products are meat and related products, alcoholic beverages, as well as...</description>
+      <guid isPermaLink="false">https://www.europol.europa.eu/media-press/newsroom/news/operation-opson-xv-dismantles-food-fraud-networks-seizing-eur-79-million-in-counterfeit-products</guid>
+      <category>Cybersecurity Policy &amp; Governance</category>
+      <category>Cybersecurity</category>
+      <comments>Score: 7.52</comments>
+      <pubDate>Wed, 09 Dec 2026 14:04:10 +0000</pubDate>
     </item>
     <item>
       <title>English Channel migrant smugglers on shore – 12 arrests across France, Germany, Netherlands and the UK</title>
@@ -181,172 +67,7 @@
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
       <comments>Score: 7.54</comments>
-      <pubDate>Wed, 09 Dec 2026 00:19:23 +0000</pubDate>
-    </item>
-    <item>
-      <title>How CISOs can close the AI skills gap</title>
-      <link>https://www.csoonline.com/article/4257009/how-cisos-can-close-the-ai-skills-gap.html</link>
-      <description>&lt;div id="remove_no_follow"&gt;
-		&lt;div class="grid grid--cols-10@md grid--cols-8@lg article-column "&gt;
-					  &lt;div class="col-12 col-10@md col-6@lg col-start-3@lg"&gt;
-						&lt;div class="article-column__content"&gt;
-&lt;section class="wp-block-bigbite-multi-title"&gt;&lt;div class="container"&gt;&lt;/div&gt;&lt;/section&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;AI is set to dominate the cybersecurity agenda in the year to come, with security leaders identifying AI as their No. 1 area for planned investment and two-thirds of CISOs looking to build AI-powered in-house solutions to replace a vendor tool, according to &lt;a href="https://foundryco.com/research/security-priorities/"&gt;Foundry’s latest Security Priorities Study&lt;/a&gt;.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Yet as security budgets grow and CISOs look to leverage AI and automation to improve their security capabilities, they’re facing another challenge: the AI skills deficit. In Foundry’s survey, nearly three-quarters of security leaders agreed that AI is changing the skills they need on their security teams, and it’s happening faster than they can hire or train them.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;As John Bruggeman, a vCISO currently consulting to CBTS and OnX., sees it, two distinct AI skills gaps are emerging to impact cybersecurity. &lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The first is within the security operations center (SOC), where knowing how to use AI to improve operations — such as for automating tasks and analyzing large volumes of security events — is fast becoming critical.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Here, Bruggeman sees how AI can help organizations develop their own security talent, rather than having to recruit people who already have those skills. “If you have a junior-level SOC analyst, a lot of the tools that you can deploy can help skill up that analyst in six months. So you can take a SOC Level 1, make them a SOC Level 2, with appropriate mentoring and monitoring,” he says.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The other gap Bruggeman sees is people understanding AI well enough to deploy the technology securely across the wider organization. He sees this being the more tricky skills gap. Security professionals need to understand how AI tools work, what data they can access, and what risks arise if they’re deployed without appropriate controls or data governance.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;For example, without proper data governance, an AI tool could find information the organization hadn’t anticipated it would access. Excessive permissions is another problem area for AI solutions, as, for example, giving an AI tool or agent permission to delete or modify information can create serious risks if the organization hasn’t considered the consequences of automated actions.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;br /&gt;“The human in the loop is more than just a buzzword; it’s a reality,” he says.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Addressing this gap requires more extensive knowledge that goes beyond simple AI capabilities training. It requires building an understanding of data governance and risk management, in addition to AI tooling, and it highlights the CISO’s changing role and the need to have closer involvement across the organization.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;“There has to be a partnership between the CISO and the lines of business that have the sensitive data,” Bruggeman says, to ensure this skill gap — and its associated risks — is addressed across the organization.&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading" id="upskilling-for-the-ai-era"&gt;Upskilling for the AI era&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;To address their AI skills gaps, security leaders are employing various combinations of in-house training, recruitment, internships, and external courses or certifications.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;According to the &lt;a href="https://www.isc2.org/Insights/2025/12/2025-ISC2-Cybersecurity-Workforce-Study"&gt;2025 ISC2 Cybersecurity Workforce Study&lt;/a&gt;, 28% of security leaders allow staff time for professional development during working hours, while 24% allocate budget for internal training. A further 21% encourage employees to share knowledge through internal training sessions, and 22% cross-train people from outside established cybersecurity teams.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;“There are a lot of options, but there isn’t one route that will work for every team,” says Casey Marks, COO of ISC2.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The good news for CISOs is that security professionals themselves are seeking AI training to bolster their skills, with the ISC2 survey finding that 17% had already obtained AI-focused qualifications, while 53% planned to obtain them in the near future.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Organizations such as the ISC2 are stepping into this gap. For example, the ISC2’s AI Security Academy helps formalize AI learning, and its forthcoming Security Certification will provide security pros a more formal credential. There are also courses on platforms like Udemy and short courses at colleges and universities, as well as a growing range of &lt;a href="https://www.csoonline.com/article/2097554/ai-governance-and-cybersecurity-certifications-are-they-worth-it.html"&gt;AI governance and cybersecurity certs&lt;/a&gt; from established professional organizations.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;ISC2’s Marks encourages security professionals to build on their existing experience by learning how AI affects their area of work. He also notes that security leaders should look to other in-house domains for upskillable security talent. “Someone with AI or data expertise can bring a different perspective and develop the security knowledge needed for the role,” he tells CSO.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;“Continuous learning has to be part of the team’s culture and central to its talent strategy. Leaders can make that real by giving people time to learn, opportunities to practice, and regular feedback on how they apply new skills in their work,” he says.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Internships offer a way to bring AI-aware talent into cybersecurity. &lt;a href="https://www.linkedin.com/in/debrabakernc/"&gt;Debra Baker&lt;/a&gt;, a fractional CISO who works with smaller organizations, helps cybersecurity students from a community college develop practical work experience with AI.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Baker says the college is already incorporating AI into its teaching, giving students a grounding in the technology before they enter the workplace. “I’ll get them working with the AI while they’re working with me,” she says. “And then, of course, I’ll talk to them about how to use it securely.”&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Not all colleges are embracing AI, but Baker says students who’ve had some exposure to the technology can hit the ground running when they enter the workplace. And working with them can be a two-way learning opportunity, as some will offer their own tips and guidance on what they’re discovering.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;“One of my interns said, ‘Deborah, you need to try Claude,’” Baker says. “So I switched over.”&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading" id="building-ai-skills-from-within"&gt;Building AI skills from within&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;a href="https://www.linkedin.com/in/conradbell1/"&gt;Conrad Bell&lt;/a&gt;, C Spire CISO, doesn’t believe there’s one generic set of AI skills everyone in a security team needs to acquire.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;He distinguishes between more basic user training, such as learning how to prompt AI tools, and the deeper technical knowledge needed to understand and secure the infrastructure powering them. The latter is where he sees a more significant gap, he says.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;For example, incident response teams need to understand how AI can support threat detection and incident response, and how attackers might use it. Whereas infrastructure specialists need to understand the underlying environments that support AI, and how to secure them.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;“What about the person who understands Kubernetes or Lambda environments? I need those people to understand how that back-end piece of it, that powers all of it,” he says.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Rather than seeing it as a shortage of people with specialist AI skills, Bell believes the technology is changing how security professionals need to apply their existing knowledge. “I don’t see it as a retraining. I see it as encouraging [people] to think things in a different plane … and think outside the box with the same skills,” he says.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;That means looking beyond the immediate task and analyzing where the vulnerabilities are, how they might be exploited, and what needs to be done to reduce the risk. “What I expect my people to do, especially the incident response team, is to think like an adversary. ‘How would you get into my network?’”&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;AI has also changed the speed at which that thinking needs to happen, he says, because attackers can use the technology to probe networks and identify weaknesses more quickly.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;“Now we have to go through that iteration a lot quicker because AI may find it before we find it,” he says.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Although AI expertise remains difficult to recruit, organizations can develop skills from within. Bruggeman points to one manufacturing business that established an internal AI interest group, bringing together employees from across the organization who were interested in exploring how the technology could be used.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Bruggman says most of the organizations he works with are looking internally rather than recruiting AI experts, partly because people with genuine expertise are scarce and expensive.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;He acknowledges that paid courses can be valuable but points out the cost of taking employees away for a week, plus travel and accommodation. He suggests starting with one of the many free learning resources available.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;His overriding advice is to find people with a genuine enthusiasm for learning about AI and develop an internal AI interest group. “Find your interested people and encourage them, give them work time, like two hours a week, to learn and investigate,” he says.&lt;/p&gt;
-&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;</description>
-      <guid isPermaLink="false">https://www.csoonline.com/article/4257009/how-cisos-can-close-the-ai-skills-gap.html</guid>
-      <category>Cybersecurity Policy &amp; Governance</category>
-      <category>Cybersecurity</category>
-      <comments>Score: 7.59</comments>
-      <pubDate>Mon, 07 Dec 2026 08:27:58 +0000</pubDate>
-    </item>
-    <item>
-      <title>Bulgarian-led Europol taskforce leads to 136 arrests for migrant smuggling across the Eastern Balkans</title>
-      <link>https://www.europol.europa.eu/media-press/newsroom/news/bulgarian-led-europol-taskforce-leads-to-136-arrests-for-migrant-smuggling-across-eastern-balkans</link>
-      <description>The latest actions in the framework of a regional Europol taskforce took place on 24 November 2026, bringing the number of arrests made since its establishment to a total of 136. The taskforce, led by Bulgaria’s General Directorate for Combating Organised Crime, involves authorities from Greece, Romania, Moldova, and Serbia. Among the suspects arrested are 13 High Value Targets alleged to be involved in migrant smuggling activities across the region.</description>
-      <guid isPermaLink="false">https://www.europol.europa.eu/media-press/newsroom/news/bulgarian-led-europol-taskforce-leads-to-136-arrests-for-migrant-smuggling-across-eastern-balkans</guid>
-      <category>Cybersecurity Policy &amp; Governance</category>
-      <category>Cybersecurity</category>
-      <comments>Score: 7.62</comments>
-      <pubDate>Wed, 09 Dec 2026 00:19:23 +0000</pubDate>
+      <pubDate>Wed, 09 Dec 2026 14:04:10 +0000</pubDate>
     </item>
     <item>
       <title>[Control systems] Codesys security advisory (AV26-1216)</title>
@@ -355,7 +76,7 @@
       <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/control-systems-codesys-security-advisory-av26-1216</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
-      <comments>Score: 7.63</comments>
+      <comments>Score: 7.55</comments>
       <pubDate>Tue, 01 Dec 2026 16:51:00 +0000</pubDate>
     </item>
     <item>
@@ -365,163 +86,8 @@
       <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/zyxel-security-advisory-av26-1217</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
-      <comments>Score: 7.63</comments>
+      <comments>Score: 7.55</comments>
       <pubDate>Tue, 01 Dec 2026 16:58:56 +0000</pubDate>
-    </item>
-    <item>
-      <title>Apache Struts security advisory (AV26-1218)</title>
-      <link>https://cyber.gc.ca/en/alerts-advisories/apache-struts-security-advisory-av26-1218</link>
-      <description>No description available</description>
-      <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/apache-struts-security-advisory-av26-1218</guid>
-      <category>Cybersecurity Policy &amp; Governance</category>
-      <category>Cybersecurity</category>
-      <comments>Score: 7.65</comments>
-      <pubDate>Tue, 01 Dec 2026 19:25:52 +0000</pubDate>
-    </item>
-    <item>
-      <title>CISA sounds the alarm on exploited Azure and PingIDM flaws</title>
-      <link>https://www.csoonline.com/article/4257305/cisa-sounds-the-alarm-on-exploited-azure-and-pingidm-flaws.html</link>
-      <description>&lt;div id="remove_no_follow"&gt;
-		&lt;div class="grid grid--cols-10@md grid--cols-8@lg article-column "&gt;
-					  &lt;div class="col-12 col-10@md col-6@lg col-start-3@lg"&gt;
-						&lt;div class="article-column__content"&gt;
-&lt;section class="wp-block-bigbite-multi-title"&gt;&lt;div class="container"&gt;&lt;/div&gt;&lt;/section&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Microsoft has remediated a critical Azure API Management vulnerability that attackers exploited to access sensitive customer secrets, prompting the US Cybersecurity and Infrastructure Security Agency (CISA) to add the flaw to its Known Exploited Vulnerabilities catalog alongside two severe Ping Identity bugs under active attack.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The other two vulnerabilities affect PingIdentity’s PingIDM identity management platform and could allow authenticated, lower-privileged users to execute arbitrary scripts or bypass field-level access controls to obtain elevated privileges.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The Azure vulnerability, tracked as &lt;a href="https://www.cve.org/CVERecord?id=CVE-2026-139934" rel="noopener" target="_blank"&gt;CVE-2026-139934&lt;/a&gt;, carries a CVSS score of 9.8, while both PingDM flaws have CVSS scores of 9.3. CISA &lt;a href="https://www.cisa.gov/news-events/alerts/2026/12/04/cisa-adds-three-known-exploited-vulnerabilities-catalog" rel="noopener" target="_blank"&gt;added&lt;/a&gt; all three to its catalog based on evidence of active exploitation, giving federal civilian executive agencies until December 7 to address them.&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;&lt;a&gt;&lt;/a&gt;Azure flaw exposed administrative functions and stored secrets&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The &lt;a href="https://www.csoonline.com/article/575273/azure-api-management-flaws-highlight-server-side-request-forgery-risks-in-api-development.html"&gt;Azure API Management vulnerability&lt;/a&gt; is an incorrect authorization weakness that could allow an unauthenticated remote attacker to send specially crafted requests and perform unauthorized administrative operations against affected instances.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;CVE-2026-139934 affects Azure API Management’s Classic Developer, Basic, Standard, and Premium tiers. The newer v2 and Consumption tiers are not affected.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Microsoft &lt;a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934" rel="noopener" target="_blank"&gt;said&lt;/a&gt; it identified the security issue on November 18 and closed the access path the following day through a platform-side remediation. However, the fix does not automatically invalidate credentials that attackers may have accessed before it was deployed.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The potentially exposed information includes secrets in API Management’s Named Values, client secrets associated with identity providers and OpenID Connect providers, subscription keys, and tokens used to access direct management APIs.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The exploitation has also been &lt;a href="https://www.csoonline.com/article/4252513/attackers-exploited-an-azure-api-management-flaw-to-steal-secrets-microsoft-warns.html"&gt;linked&lt;/a&gt; to attacks against Norwegian energy companies. Norway’s National Security Authority (NSM) identified Equinor and Skagerak Energi among the organizations affected, warning that an unidentified threat actor had been targeting access tokens, secrets, and Named Values stored in Azure API Management.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Microsoft has advised potentially affected customers to review their Azure Service Health notifications, rotate exposed credentials and secrets, and investigate suspicious activity involving systems accessible through those credentials.&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading"&gt;&lt;a&gt;&lt;/a&gt;PingIDM flaws let lower-privileged users bypass security controls&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The two other vulnerabilities affect Ping Identity’s PingIDM identity management platform, with both involving weaknesses in how the software enforces permissions.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;a href="https://www.cve.org/CVERecord?id=CVE-2026-80325" rel="noopener" target="_blank"&gt;CVE-2026-80325&lt;/a&gt; is an incorrect permission assignment vulnerability that could allow an authenticated user to abuse policy object validation to execute arbitrary scripts on the Identity Management server, potentially gaining unauthorized control over the application.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The second flaw, &lt;a href="https://www.cve.org/CVERecord?id=CVE-2026-80326" rel="noopener" target="_blank"&gt;CVE-2026-80326&lt;/a&gt;, involves improper preservation of permissions for managed object fields. It could allow a lower-privileged user to bypass field-level access controls when managed objects are copied, potentially obtaining elevated privileges or unauthorized control over the application.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Ping Identity addressed the vulnerabilities through its &lt;a href="https://signon.pingidentity.com/davinci/policy/5447db4173e2cd3139ba8e633817677e/authorize?client_id=b91b7752f23e20d56c8623aca138ead8&amp;amp;redirect_uri=https%3A%2F%2Fwww.pingidentity.com&amp;amp;response_type=code&amp;amp;retURL=%2FSiteLogin%3FreturnURL%3D%2Fs%2Farticle%2FPingIDM-SECADV202607&amp;amp;scope=openid" rel="noopener" target="_blank"&gt;PingIDM-SECADV202607&lt;/a&gt; security advisory, which identifies fixed releases including versions 8.1.2, 8.0.3, and 7.5.4. However, organizations upgrading existing installations must also apply a configuration change to ensure the fixes take effect. Fresh installations of the fixed releases are unaffected by default.&lt;/p&gt;
-&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;</description>
-      <guid isPermaLink="false">https://www.csoonline.com/article/4257305/cisa-sounds-the-alarm-on-exploited-azure-and-pingidm-flaws.html</guid>
-      <category>Cybersecurity Policy &amp; Governance</category>
-      <category>Cybersecurity</category>
-      <comments>Score: 7.68</comments>
-      <pubDate>Mon, 07 Dec 2026 11:54:36 +0000</pubDate>
-    </item>
-    <item>
-      <title>Django security advisory (AV26-1219)</title>
-      <link>https://cyber.gc.ca/en/alerts-advisories/django-security-advisory-av26-1219</link>
-      <description>No description available</description>
-      <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/django-security-advisory-av26-1219</guid>
-      <category>Cybersecurity Policy &amp; Governance</category>
-      <category>Cybersecurity</category>
-      <comments>Score: 7.80</comments>
-      <pubDate>Wed, 02 Dec 2026 15:36:41 +0000</pubDate>
-    </item>
-    <item>
-      <title>HPE security advisory (AV26-1220)</title>
-      <link>https://cyber.gc.ca/en/alerts-advisories/hpe-security-advisory-av26-1220</link>
-      <description>No description available</description>
-      <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/hpe-security-advisory-av26-1220</guid>
-      <category>Cybersecurity Policy &amp; Governance</category>
-      <category>Cybersecurity</category>
-      <comments>Score: 7.81</comments>
-      <pubDate>Wed, 02 Dec 2026 16:28:51 +0000</pubDate>
-    </item>
-    <item>
-      <title>[Control systems] Advantech security advisory (AV26-1221)</title>
-      <link>https://cyber.gc.ca/en/alerts-advisories/control-systems-advantech-security-advisory-av26-1221</link>
-      <description>No description available</description>
-      <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/control-systems-advantech-security-advisory-av26-1221</guid>
-      <category>Cybersecurity Policy &amp; Governance</category>
-      <category>Cybersecurity</category>
-      <comments>Score: 7.81</comments>
-      <pubDate>Wed, 02 Dec 2026 16:37:15 +0000</pubDate>
-    </item>
-    <item>
-      <title>Veeam security advisory (AV26-777) – Update 1</title>
-      <link>https://cyber.gc.ca/en/alerts-advisories/veeam-security-advisory-av26-777</link>
-      <description>No description available</description>
-      <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/veeam-security-advisory-av26-777</guid>
-      <category>Cybersecurity Policy &amp; Governance</category>
-      <category>Cybersecurity</category>
-      <comments>Score: 7.82</comments>
-      <pubDate>Wed, 02 Dec 2026 18:28:52 +0000</pubDate>
-    </item>
-    <item>
-      <title>WatchGuard security advisory (AV26-1222)</title>
-      <link>https://cyber.gc.ca/en/alerts-advisories/watchguard-security-advisory-av26-1222</link>
-      <description>No description available</description>
-      <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/watchguard-security-advisory-av26-1222</guid>
-      <category>Cybersecurity Policy &amp; Governance</category>
-      <category>Cybersecurity</category>
-      <comments>Score: 7.83</comments>
-      <pubDate>Wed, 02 Dec 2026 19:42:36 +0000</pubDate>
-    </item>
-    <item>
-      <title>Red Hat security advisory (AV26-1214)</title>
-      <link>https://cyber.gc.ca/en/alerts-advisories/red-hat-security-advisory-av26-1214</link>
-      <description>No description available</description>
-      <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/red-hat-security-advisory-av26-1214</guid>
-      <category>Cybersecurity Policy &amp; Governance</category>
-      <category>Cybersecurity</category>
-      <comments>Score: 7.83</comments>
-      <pubDate>Wed, 02 Dec 2026 19:47:18 +0000</pubDate>
-    </item>
-    <item>
-      <title>Citrix security advisory (AV26-1223)</title>
-      <link>https://cyber.gc.ca/en/alerts-advisories/citrix-security-advisory-av26-1223</link>
-      <description>No description available</description>
-      <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/citrix-security-advisory-av26-1223</guid>
-      <category>Cybersecurity Policy &amp; Governance</category>
-      <category>Cybersecurity</category>
-      <comments>Score: 7.84</comments>
-      <pubDate>Wed, 02 Dec 2026 20:37:46 +0000</pubDate>
     </item>
     <item>
       <title>FBI: Automate response to AI attacks first, review actions later</title>
@@ -615,8 +181,18 @@
       <guid isPermaLink="false">https://www.csoonline.com/article/4257593/fbi-automate-response-to-ai-attacks-first-review-actions-later.html</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
-      <comments>Score: 7.94</comments>
+      <comments>Score: 7.55</comments>
       <pubDate>Mon, 07 Dec 2026 20:53:30 +0000</pubDate>
+    </item>
+    <item>
+      <title>Apache Struts security advisory (AV26-1218)</title>
+      <link>https://cyber.gc.ca/en/alerts-advisories/apache-struts-security-advisory-av26-1218</link>
+      <description>No description available</description>
+      <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/apache-struts-security-advisory-av26-1218</guid>
+      <category>Cybersecurity Policy &amp; Governance</category>
+      <category>Cybersecurity</category>
+      <comments>Score: 7.56</comments>
+      <pubDate>Tue, 01 Dec 2026 19:25:52 +0000</pubDate>
     </item>
     <item>
       <title>Microsoft warns of actively exploited Exchange Server OWA vulnerability</title>
@@ -674,58 +250,88 @@
       <guid isPermaLink="false">https://www.csoonline.com/article/4257645/microsoft-warns-of-actively-exploited-exchange-server-owa-vulnerability.html</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
-      <comments>Score: 7.98</comments>
+      <comments>Score: 7.58</comments>
       <pubDate>Mon, 07 Dec 2026 22:02:13 +0000</pubDate>
     </item>
     <item>
-      <title>OpenText security advisory (AV26-1225)</title>
-      <link>https://cyber.gc.ca/en/alerts-advisories/opentext-security-advisory-av26-1225</link>
-      <description>No description available</description>
-      <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/opentext-security-advisory-av26-1225</guid>
+      <title>Bulgarian-led Europol taskforce leads to 136 arrests for migrant smuggling across the Eastern Balkans</title>
+      <link>https://www.europol.europa.eu/media-press/newsroom/news/bulgarian-led-europol-taskforce-leads-to-136-arrests-for-migrant-smuggling-across-eastern-balkans</link>
+      <description>The latest actions in the framework of a regional Europol taskforce took place on 24 November 2026, bringing the number of arrests made since its establishment to a total of 136. The taskforce, led by Bulgaria’s General Directorate for Combating Organised Crime, involves authorities from Greece, Romania, Moldova, and Serbia. Among the suspects arrested are 13 High Value Targets alleged to be involved in migrant smuggling activities across the region.</description>
+      <guid isPermaLink="false">https://www.europol.europa.eu/media-press/newsroom/news/bulgarian-led-europol-taskforce-leads-to-136-arrests-for-migrant-smuggling-across-eastern-balkans</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
-      <comments>Score: 8.03</comments>
-      <pubDate>Thu, 03 Dec 2026 15:47:18 +0000</pubDate>
+      <comments>Score: 7.62</comments>
+      <pubDate>Wed, 09 Dec 2026 14:04:10 +0000</pubDate>
     </item>
     <item>
-      <title>vBulletin security advisory (AV26-1226)</title>
-      <link>https://cyber.gc.ca/en/alerts-advisories/vbulletin-security-advisory-av26-1226</link>
+      <title>Django security advisory (AV26-1219)</title>
+      <link>https://cyber.gc.ca/en/alerts-advisories/django-security-advisory-av26-1219</link>
       <description>No description available</description>
-      <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/vbulletin-security-advisory-av26-1226</guid>
+      <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/django-security-advisory-av26-1219</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
-      <comments>Score: 8.03</comments>
-      <pubDate>Thu, 03 Dec 2026 15:53:24 +0000</pubDate>
+      <comments>Score: 7.69</comments>
+      <pubDate>Wed, 02 Dec 2026 15:36:41 +0000</pubDate>
     </item>
     <item>
-      <title>Mitel security advisory (AV26-1227)</title>
-      <link>https://cyber.gc.ca/en/alerts-advisories/mitel-security-advisory-av26-1227</link>
+      <title>HPE security advisory (AV26-1220)</title>
+      <link>https://cyber.gc.ca/en/alerts-advisories/hpe-security-advisory-av26-1220</link>
       <description>No description available</description>
-      <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/mitel-security-advisory-av26-1227</guid>
+      <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/hpe-security-advisory-av26-1220</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
-      <comments>Score: 8.06</comments>
-      <pubDate>Thu, 03 Dec 2026 18:43:38 +0000</pubDate>
+      <comments>Score: 7.70</comments>
+      <pubDate>Wed, 02 Dec 2026 16:28:51 +0000</pubDate>
     </item>
     <item>
-      <title>Fortra security advisory (AV26-1228)</title>
-      <link>https://cyber.gc.ca/en/alerts-advisories/fortra-security-advisory-av26-1228</link>
+      <title>[Control systems] Advantech security advisory (AV26-1221)</title>
+      <link>https://cyber.gc.ca/en/alerts-advisories/control-systems-advantech-security-advisory-av26-1221</link>
       <description>No description available</description>
-      <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/fortra-security-advisory-av26-1228</guid>
+      <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/control-systems-advantech-security-advisory-av26-1221</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
-      <comments>Score: 8.07</comments>
-      <pubDate>Thu, 03 Dec 2026 20:09:41 +0000</pubDate>
+      <comments>Score: 7.70</comments>
+      <pubDate>Wed, 02 Dec 2026 16:37:15 +0000</pubDate>
     </item>
     <item>
-      <title>TeamViewer security advisory (AV26-1229)</title>
-      <link>https://cyber.gc.ca/en/alerts-advisories/teamviewer-security-advisory-av26-1229</link>
+      <title>Veeam security advisory (AV26-777) – Update 1</title>
+      <link>https://cyber.gc.ca/en/alerts-advisories/veeam-security-advisory-av26-777</link>
       <description>No description available</description>
-      <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/teamviewer-security-advisory-av26-1229</guid>
+      <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/veeam-security-advisory-av26-777</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
-      <comments>Score: 8.08</comments>
-      <pubDate>Thu, 03 Dec 2026 20:20:50 +0000</pubDate>
+      <comments>Score: 7.71</comments>
+      <pubDate>Wed, 02 Dec 2026 18:28:52 +0000</pubDate>
+    </item>
+    <item>
+      <title>WatchGuard security advisory (AV26-1222)</title>
+      <link>https://cyber.gc.ca/en/alerts-advisories/watchguard-security-advisory-av26-1222</link>
+      <description>No description available</description>
+      <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/watchguard-security-advisory-av26-1222</guid>
+      <category>Cybersecurity Policy &amp; Governance</category>
+      <category>Cybersecurity</category>
+      <comments>Score: 7.72</comments>
+      <pubDate>Wed, 02 Dec 2026 19:42:36 +0000</pubDate>
+    </item>
+    <item>
+      <title>Red Hat security advisory (AV26-1214)</title>
+      <link>https://cyber.gc.ca/en/alerts-advisories/red-hat-security-advisory-av26-1214</link>
+      <description>No description available</description>
+      <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/red-hat-security-advisory-av26-1214</guid>
+      <category>Cybersecurity Policy &amp; Governance</category>
+      <category>Cybersecurity</category>
+      <comments>Score: 7.72</comments>
+      <pubDate>Wed, 02 Dec 2026 19:47:18 +0000</pubDate>
+    </item>
+    <item>
+      <title>Citrix security advisory (AV26-1223)</title>
+      <link>https://cyber.gc.ca/en/alerts-advisories/citrix-security-advisory-av26-1223</link>
+      <description>No description available</description>
+      <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/citrix-security-advisory-av26-1223</guid>
+      <category>Cybersecurity Policy &amp; Governance</category>
+      <category>Cybersecurity</category>
+      <comments>Score: 7.73</comments>
+      <pubDate>Wed, 02 Dec 2026 20:37:46 +0000</pubDate>
     </item>
     <item>
       <title>Announcing the 2027 CSO Hall of Fame honorees</title>
@@ -1147,28 +753,28 @@
       <guid isPermaLink="false">https://www.csoonline.com/article/568125/cso-hall-of-fame-honorees.html</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
-      <comments>Score: 8.20</comments>
+      <comments>Score: 7.77</comments>
       <pubDate>Tue, 08 Dec 2026 04:56:25 +0000</pubDate>
     </item>
     <item>
-      <title>Acronis security advisory (AV26-1230)</title>
-      <link>https://cyber.gc.ca/en/alerts-advisories/acronis-security-advisory-av26-1230</link>
+      <title>OpenText security advisory (AV26-1225)</title>
+      <link>https://cyber.gc.ca/en/alerts-advisories/opentext-security-advisory-av26-1225</link>
       <description>No description available</description>
-      <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/acronis-security-advisory-av26-1230</guid>
+      <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/opentext-security-advisory-av26-1225</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
-      <comments>Score: 8.31</comments>
-      <pubDate>Fri, 04 Dec 2026 14:59:35 +0000</pubDate>
+      <comments>Score: 7.89</comments>
+      <pubDate>Thu, 03 Dec 2026 15:47:18 +0000</pubDate>
     </item>
     <item>
-      <title>Google security advisory (AV26-1231)</title>
-      <link>https://cyber.gc.ca/en/alerts-advisories/google-security-advisory-av26-1231</link>
+      <title>vBulletin security advisory (AV26-1226)</title>
+      <link>https://cyber.gc.ca/en/alerts-advisories/vbulletin-security-advisory-av26-1226</link>
       <description>No description available</description>
-      <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/google-security-advisory-av26-1231</guid>
+      <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/vbulletin-security-advisory-av26-1226</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
-      <comments>Score: 8.31</comments>
-      <pubDate>Fri, 04 Dec 2026 15:18:38 +0000</pubDate>
+      <comments>Score: 7.89</comments>
+      <pubDate>Thu, 03 Dec 2026 15:53:24 +0000</pubDate>
     </item>
     <item>
       <title>Your AI assistant can respect permissions — and still reveal too much</title>
@@ -1262,28 +868,18 @@
       <guid isPermaLink="false">https://www.csoonline.com/article/4257456/your-ai-assistant-can-respect-permissions-and-still-reveal-too-much.html</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
-      <comments>Score: 8.34</comments>
+      <comments>Score: 7.90</comments>
       <pubDate>Tue, 08 Dec 2026 09:02:44 +0000</pubDate>
     </item>
     <item>
-      <title>JetBrains security advisory (AV26-1224) – Update 1</title>
-      <link>https://cyber.gc.ca/en/alerts-advisories/jetbrains-security-advisory-av26-1224</link>
+      <title>Mitel security advisory (AV26-1227)</title>
+      <link>https://cyber.gc.ca/en/alerts-advisories/mitel-security-advisory-av26-1227</link>
       <description>No description available</description>
-      <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/jetbrains-security-advisory-av26-1224</guid>
+      <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/mitel-security-advisory-av26-1227</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
-      <comments>Score: 8.36</comments>
-      <pubDate>Fri, 04 Dec 2026 19:00:46 +0000</pubDate>
-    </item>
-    <item>
-      <title>Microsoft security advisory (AV26-1232)</title>
-      <link>https://cyber.gc.ca/en/alerts-advisories/microsoft-security-advisory-av26-1232</link>
-      <description>No description available</description>
-      <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/microsoft-security-advisory-av26-1232</guid>
-      <category>Cybersecurity Policy &amp; Governance</category>
-      <category>Cybersecurity</category>
-      <comments>Score: 8.37</comments>
-      <pubDate>Fri, 04 Dec 2026 19:26:37 +0000</pubDate>
+      <comments>Score: 7.92</comments>
+      <pubDate>Thu, 03 Dec 2026 18:43:38 +0000</pubDate>
     </item>
     <item>
       <title>Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero-Day</title>
@@ -1291,8 +887,28 @@
       <description>Microsoft today released updates to plug more than 1,300 security holes in Windows and related software, the second-largest Patch Tuesday ever for Redmond. The software giant also warned that attackers are exploiting a critical, as-yet unpatched bug in Outlook Web Access to read or send email from vulnerable Exchange Server mailboxes.</description>
       <guid isPermaLink="false">https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/</guid>
       <category>Cybersecurity</category>
-      <comments>Score: 8.44</comments>
+      <comments>Score: 7.92</comments>
       <pubDate>Wed, 09 Dec 2026 00:42:14 +0000</pubDate>
+    </item>
+    <item>
+      <title>Fortra security advisory (AV26-1228)</title>
+      <link>https://cyber.gc.ca/en/alerts-advisories/fortra-security-advisory-av26-1228</link>
+      <description>No description available</description>
+      <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/fortra-security-advisory-av26-1228</guid>
+      <category>Cybersecurity Policy &amp; Governance</category>
+      <category>Cybersecurity</category>
+      <comments>Score: 7.93</comments>
+      <pubDate>Thu, 03 Dec 2026 20:09:41 +0000</pubDate>
+    </item>
+    <item>
+      <title>TeamViewer security advisory (AV26-1229)</title>
+      <link>https://cyber.gc.ca/en/alerts-advisories/teamviewer-security-advisory-av26-1229</link>
+      <description>No description available</description>
+      <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/teamviewer-security-advisory-av26-1229</guid>
+      <category>Cybersecurity Policy &amp; Governance</category>
+      <category>Cybersecurity</category>
+      <comments>Score: 7.93</comments>
+      <pubDate>Thu, 03 Dec 2026 20:20:50 +0000</pubDate>
     </item>
     <item>
       <title>One email could plant a rogue osTicket admin, and the patch won’t evict it</title>
@@ -1402,8 +1018,175 @@
       <guid isPermaLink="false">https://www.csoonline.com/article/4257936/one-email-could-plant-a-rogue-osticket-admin-and-the-patch-wont-evict-it.html</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
-      <comments>Score: 8.46</comments>
+      <comments>Score: 8.00</comments>
       <pubDate>Tue, 08 Dec 2026 12:24:07 +0000</pubDate>
+    </item>
+    <item>
+      <title>Acronis security advisory (AV26-1230)</title>
+      <link>https://cyber.gc.ca/en/alerts-advisories/acronis-security-advisory-av26-1230</link>
+      <description>No description available</description>
+      <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/acronis-security-advisory-av26-1230</guid>
+      <category>Cybersecurity Policy &amp; Governance</category>
+      <category>Cybersecurity</category>
+      <comments>Score: 8.13</comments>
+      <pubDate>Fri, 04 Dec 2026 14:59:35 +0000</pubDate>
+    </item>
+    <item>
+      <title>Google security advisory (AV26-1231)</title>
+      <link>https://cyber.gc.ca/en/alerts-advisories/google-security-advisory-av26-1231</link>
+      <description>No description available</description>
+      <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/google-security-advisory-av26-1231</guid>
+      <category>Cybersecurity Policy &amp; Governance</category>
+      <category>Cybersecurity</category>
+      <comments>Score: 8.14</comments>
+      <pubDate>Fri, 04 Dec 2026 15:18:38 +0000</pubDate>
+    </item>
+    <item>
+      <title>JetBrains security advisory (AV26-1224) – Update 1</title>
+      <link>https://cyber.gc.ca/en/alerts-advisories/jetbrains-security-advisory-av26-1224</link>
+      <description>No description available</description>
+      <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/jetbrains-security-advisory-av26-1224</guid>
+      <category>Cybersecurity Policy &amp; Governance</category>
+      <category>Cybersecurity</category>
+      <comments>Score: 8.18</comments>
+      <pubDate>Fri, 04 Dec 2026 19:00:46 +0000</pubDate>
+    </item>
+    <item>
+      <title>Microsoft security advisory (AV26-1232)</title>
+      <link>https://cyber.gc.ca/en/alerts-advisories/microsoft-security-advisory-av26-1232</link>
+      <description>No description available</description>
+      <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/microsoft-security-advisory-av26-1232</guid>
+      <category>Cybersecurity Policy &amp; Governance</category>
+      <category>Cybersecurity</category>
+      <comments>Score: 8.19</comments>
+      <pubDate>Fri, 04 Dec 2026 19:26:37 +0000</pubDate>
+    </item>
+    <item>
+      <title>December Patch Tuesday report: Year closes with Microsoft having fixed almost 6,500 holes, an annual record</title>
+      <link>https://www.csoonline.com/article/4258156/december-patch-tuesday-report-year-closes-with-microsoft-having-fixed-almost-6500-holes-an-annual-record.html</link>
+      <description>&lt;div id="remove_no_follow"&gt;
+		&lt;div class="grid grid--cols-10@md grid--cols-8@lg article-column "&gt;
+					  &lt;div class="col-12 col-10@md col-6@lg col-start-3@lg"&gt;
+						&lt;div class="article-column__content"&gt;
+&lt;section class="wp-block-bigbite-multi-title"&gt;&lt;div class="container"&gt;&lt;/div&gt;&lt;/section&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Microsoft patched nearly 6,500 CVEs this year, a 474% increase over 2025’s total of 1,130 CVEs and shattering the previous record of 1,261 set in 2020.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The total includes 1,329 released today in the December Patch Tuesday roundup. The most serious is a critical Exchange Server spoofing vulnerability with a CVSS severity rating of 9.3 &lt;a href="https://www.csoonline.com/article/4257645/microsoft-warns-of-actively-exploited-exchange-server-owa-vulnerability.html" target="_blank"&gt;that Microsoft revealed on Sunday.&lt;/a&gt;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;“We’ve entered a new paradigm across Patch Tuesday, Oracle Critical Patch Update, and other security releases as AI has redefined vulnerability research and discovery by enabling researchers to find bugs faster through advancements in both frontier and open-weight models,” said &lt;a href="https://www.linkedin.com/in/satnamnarang/" rel="noopener" target="_blank"&gt;Satnam Narang&lt;/a&gt;, senior staff research engineer at Tenable. “What used to be a yearly record has become a monthly record, with no signs of stopping. If the rate of the last few months of this year continues (about 1,269 CVEs per month), 2027 is likely to see anywhere between 12,000 to 15,000 CVEs patched, which would represent an 86% to 135% increase.”&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;But, he added, “while we are certainly floored by the sheer number of CVEs patched each month, the actual number of CVEs that impact most organizations remains smaller by comparison.”&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Separately, SAP issued two Security Notes about flaws with a CVSS score of 10 which must be addressed immediately. One plugs a hole allowing unauthenticated access in SAP Commerce Cloud yForms. &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;However, &lt;a href="https://onapsis.com/blog/sap-security-patch-day-December-2026/" rel="noopener" target="_blank"&gt;researchers at Onapsis&lt;/a&gt; pointed out that the vulnerability exists only if specific modules are enabled and the affected component is externally accessible. The patch restricts external access so customers must rebuild and deploy the application after upgrading.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The other Security Note addresses an authorization bypass vulnerability in versions through 3.12.1 of the API gateway in SAP BTP Kyma Runtime. The problem, says &lt;a href="https://pathlock.com/blog/security-alerts/sap-patch-tuesday-december-2026-critical-vulnerabilities/" rel="noopener" target="_blank"&gt;Jonathan Stross&lt;/a&gt;, senior product manager for cybersecurity R&amp;amp;I at Pathlock, is that overlapping permissive and restrictive API rules can leave a protected service accessible without a login. Onapsis says an unauthenticated attacker could reach protected functionality and read backend data or modify records.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading" id="microsoft-patches"&gt;Microsoft patches&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Among the Microsoft patches released today were two zero days that were publicly disclosed earlier. Neither is known to be actively exploited. The Microsoft Entra Connect Elevation of Privilege Vulnerability (&lt;a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-20961" rel="noopener" target="_blank"&gt;CVE-2026-20961&lt;/a&gt;) lets an attacker who can edit on premises Active Directory accounts hijack a privileged Entra ID account and take administrator control of the cloud tenant. The Windows Narrator Elevation of Privilege Vulnerability (&lt;a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-135312" rel="noopener" target="_blank"&gt;CVE-2026-135312&lt;/a&gt;) lets someone with physical access bypass the lock screen and run code, with no password needed. Both are rated Important, but, noted &lt;a href="https://www.linkedin.com/in/bicer/" rel="noopener" target="_blank"&gt;Jack Bicer&lt;/a&gt;, director of vulnerability research at Action1, public disclosure shortens the time attackers need to act.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;“The bigger story,” he added, “is the number of flaws that need no login and no clicks.” Several score 9.8 in severity, including the Windows Kerberos Remote Code Execution Vulnerability (&lt;a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-132566" rel="noopener" target="_blank"&gt;CVE-2026-132566&lt;/a&gt;), the Windows OLE Remote Code Execution Vulnerability (&lt;a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-135353" rel="noopener" target="_blank"&gt;CVE-2026-135353&lt;/a&gt;), the Microsoft QUIC Remote Code Execution Vulnerability (&lt;a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-135352" rel="noopener" target="_blank"&gt;CVE-2026-135352&lt;/a&gt;), the .NET Framework Remote Code Execution Vulnerability (&lt;a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748" rel="noopener" target="_blank"&gt;CVE-2026-142748&lt;/a&gt;), and the Microsoft Defender Remote Code Execution Vulnerability (&lt;a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-135332" rel="noopener" target="_blank"&gt;CVE-2026-135332&lt;/a&gt;). &lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Collaboration servers are hit hard, Bicer said. SharePoint has two 9.8 flaws, and Exchange has four. Core network services follow, with unauthenticated code execution in Windows DNS, RRAS, and the Line Printer Daemon service.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;IT and security executives should focus on five items, Bicer said: The Windows Kerberos Remote Code Execution Vulnerability, because it threatens domain controllers without any login; the Exchange Server Remote Code Execution Vulnerability (&lt;a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-118158" rel="noopener" target="_blank"&gt;CVE-2026-118158&lt;/a&gt;), because it can be triggered by sending an email; the SharePoint Remote Code Execution Vulnerability (&lt;a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-130196" rel="noopener" target="_blank"&gt;CVE-2026-130196&lt;/a&gt;), because it is rated more likely to be exploited; the Entra Connect Elevation of Privilege Vulnerability (&lt;a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-20961" rel="noopener" target="_blank"&gt;CVE-2026-20961&lt;/a&gt;), because it is already public and turns a single on premises foothold into control of the cloud tenant; and the Windows Hyper-V Elevation of Privilege Vulnerability (&lt;a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-144371" rel="noopener" target="_blank"&gt;CVE-2026-144371&lt;/a&gt;), because it puts every virtual machine on a host at risk without credentials.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;“Ask for patch status on these by Friday,” Bicer said, “not at the next monthly review.”&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading" id="risky-dependence-on-small-number-of-vendors"&gt;‘Risky dependence on small number of vendors’&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;“The record number of vulnerabilities Microsoft has disclosed this year, combined with the latest outages from Microsoft and other companies, shows how risky our dependence on a small number of companies for critical services has become, said &lt;a href="https://fsi.stanford.edu/people/andrew-j-grotto" rel="noopener" target="_blank"&gt;AJ Grotto&lt;/a&gt;, research scholar at the Centre for International Security and Co-operation and a former senior White House director for cyber policy.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;“As the number of disclosed vulnerabilities grows, so does the risk to our systems and the burden on the teams responsible for protecting them,” he said. “Going forward, organizations need to take a closer look at how much they can rely on single vendors to ensure their defenses can keep up and they aren’t exposed to single points of failure.”&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;br /&gt;Threat actors often take advantage of holes in remote access management platforms; &lt;a href="https://www.linkedin.com/in/nicholasacarroll/" rel="noopener" target="_blank"&gt;Nick Carroll&lt;/a&gt;, head of the ShadowScout Team at Nightwing, pointed out the &lt;a href="https://www.csoonline.com/article/4257731/teamviewers-critical-rce-flaw-could-give-attackers-the-keys-to-the-enterprise.html" target="_blank"&gt;unauthenticated TeamViewer client vulnerability chain&lt;/a&gt; with a CVSS rating of 10. TeamViewer bulletin TV-2026-1017 (&lt;a href="https://nvd.nist.gov/vuln/detail/cve-2026-125690" rel="noopener" target="_blank"&gt;CVE-2026-25690&lt;/a&gt;) describes a chain that can allow unauthenticated remote code execution in TeamViewer Remote, Tensor, and ONE clients with no user interaction. No exploitation is reported yet, Carroll notes, but clients often run with admin rights on IT endpoints and jump hosts, and QuickSupport/Portable binaries frequently sit outside patch tooling.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;br /&gt;Admins should upgrade all TeamViewer clients (Full, Host, QuickSupport, Portable, and Windows ARM) on Windows/macOS/Linux to version 15.84.7 or later, and move mobile/SDK/legacy builds to the fixed versions listed in the TeamViewer bulletin, Nightwing said. It recommended using EDR/file inventory to find unmanaged QuickSupport/Portable executables, and stopping TeamViewer services if the software can’t be updated immediately.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;It also advised admins to enforce AppLocker/WDAC to block adhoc TeamViewer binaries in user directories and review incoming connection logs for unexpected sessions prior to December 7. &lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading" id="sap-security-notes"&gt;SAP Security Notes&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;In addition to the two CVSS 10 maximum severity vulnerabilities described above, SAP issued warnings about several vulnerabilities rated 9 or above. &lt;a href="https://me.sap.com/notes/3834842" rel="noopener" target="_blank"&gt;Security Note #383482&lt;/a&gt;, with a score of 9.9, addresses a missing authorization check vulnerability and insufficient input validation in remote-enabled S4CRM functionality. According to Onapsis, a low-privileged attacker could submit crafted input that exploits an XSLT injection path to execute arbitrary code, with potential impact across confidentiality, integrity and availability. SAP has added authorization checks and detection that shuts down XSLT injection. The Note was initially released on November 10, 2026, and this update adds manual pre-implementation steps.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;SAP &lt;a href="https://me.sap.com/notes/3848885" rel="noopener" target="_blank"&gt;Security Note #3848885&lt;/a&gt;, with a CVSS score of 9.8, fixes a server-side template injection vulnerability in the third-party Seeburger Business Integration Suite bundled with SAP Global Trade Services. An unauthenticated attacker could send a crafted request to achieve remote code execution, potentially affecting data confidentiality, integrity and availability. Onapsis says the upstream correction is in Seeburger BIS 6.7.190 and later, and SAP code changes are not required.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Development teams should check whether they use the SAP Cloud SDK for JavaScript OpenAPI Generator, says Pathlock’s Stross. A CVSS 9.6 issue can inject code into generated software when an affected generator processes a malicious OpenAPI specification, and development or build credentials could be exposed if that code runs, according to a &lt;a href="https://github.com/SAP/cloud-sdk-js/security/advisories/GHSA-8h93-fq5g-cghx"&gt;GitHub advisory&lt;/a&gt;. The bug is patched in version 4.9.2; developers should regenerate affected clients after patching. There is no workaround.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;SAP &lt;a href="https://me.sap.com/notes/3804938" rel="noopener" target="_blank"&gt;Security Note #3804938&lt;/a&gt;, with a CVSS score of 9.1, patches a memory corruption vulnerability in SAP HANA’s network protocol handler. Onapsis says an unauthenticated attacker with access to the SQL port could trigger an indexserver crash and expose a certain number of bytes from the network receive buffer, which may contain incoming traffic such as SQL statements. The patch adds boundary validation and is available for SAP HANA 2.0 SPS 07 revision 79.11 and SPS 08 revision 89.05, with corresponding later revisions also covered. SAP HANA Cloud instances have already been updated, while on premises customers should apply the applicable correction and restrict SQL-port network access if they need an interim mitigation.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading" id="linux-kernel-issues"&gt;Linux kernel issues&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Three high-severity networking flaws in the Linux kernel have been disclosed, said Nick Carroll of Nightwing. However, the latest kernel version, 5.10.276, doesn’t contain fixes for the vulnerabilities, leaving systems running kernel versions 5.10/5.15 exposed.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Carroll said Linux admins and developers should confirm with their Linux vendor that kernel packages include fixes for &lt;a href="https://security-tracker.debian.org/tracker/CVE-2026-143532" rel="noopener" target="_blank"&gt;CVE-2026-143532&lt;/a&gt; (local TCP port hijack), &lt;a href="https://security-tracker.debian.org/tracker/CVE-2026-139219" rel="noopener" target="_blank"&gt;CVE-2026-139219&lt;/a&gt; (AF_PACKET refcount overflow/priv-esc), and &lt;a href="https://security-tracker.debian.org/tracker/CVE-2026-143136" rel="noopener" target="_blank"&gt;CVE-2026-143136&lt;/a&gt; (GRO UAF/memory corruption), then verify hosts have actually rebooted into patched kernels (&lt;em&gt;uname -r or livepatch&lt;/em&gt;). For upstream/self-compiled kernels, move to versions where all three bugs are fixed or validated via backports. Drop NET_RAW where possible, Carroll added, restrict unprivileged user namespaces, and monitor for excessive AF_PACKET socket creation. Inventory any upstream 5.10/5.15 kernels (including virtual appliances) and obtain written backport assurances or set migration deadlines.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
+&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;</description>
+      <guid isPermaLink="false">https://www.csoonline.com/article/4258156/december-patch-tuesday-report-year-closes-with-microsoft-having-fixed-almost-6500-holes-an-annual-record.html</guid>
+      <category>Cybersecurity Policy &amp; Governance</category>
+      <category>Cybersecurity</category>
+      <comments>Score: 8.48</comments>
+      <pubDate>Wed, 09 Dec 2026 02:39:17 +0000</pubDate>
     </item>
     <item>
       <title>TeamViewer’s critical RCE flaw could give attackers the keys to the enterprise</title>
@@ -1547,8 +1330,433 @@
       <guid isPermaLink="false">https://www.csoonline.com/article/4257731/teamviewers-critical-rce-flaw-could-give-attackers-the-keys-to-the-enterprise.html</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
-      <comments>Score: 9.07</comments>
+      <comments>Score: 8.66</comments>
       <pubDate>Tue, 08 Dec 2026 00:46:35 +0000</pubDate>
+    </item>
+    <item>
+      <title>Palo Alto Networks again bets on ‘platformization’ — this time to tame AI risks</title>
+      <link>https://www.csoonline.com/article/4258227/palo-alto-networks-again-bets-on-platformization-this-time-to-tame-ai-risks.html</link>
+      <description>&lt;div id="remove_no_follow"&gt;
+		&lt;div class="grid grid--cols-10@md grid--cols-8@lg article-column "&gt;
+					  &lt;div class="col-12 col-10@md col-6@lg col-start-3@lg"&gt;
+						&lt;div class="article-column__content"&gt;
+&lt;section class="wp-block-bigbite-multi-title"&gt;&lt;div class="container"&gt;&lt;/div&gt;&lt;/section&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;If you’re the CEO of a big cybersecurity company, these are exciting times. Encouraged by high stock prices, a handful of big players are suddenly using M&amp;amp;A to get bigger, and quickly. As the deals grow in number, what began as a feature arms race is starting to resemble a once-in-a-generation technological land grab.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;At the center of this vortex is Palo Alto Networks, a vendor still best known for its next-generation firewalling and network security. But after a recent acquisition spree topped by the $21.1 billion eventually &lt;a href="https://www.csoonline.com/article/4131325/palo-alto-closes-privileged-access-gap-with-25b-cyberark-acquisition.html"&gt;paid for CyberArk&lt;/a&gt; earlier this year, that company is fast disappearing and something more imposing is emerging in its place.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Palo Alto Networks’ stated mission is “platformization,” an awkward nominalization the company has adopted with zeal. As the company’s website &lt;a href="https://www.paloaltonetworks.co.uk/cyberpedia/what-is-cybersecurity-platformization"&gt;defines&lt;/a&gt; the term: “Cybersecurity platformization consolidates multiple tools and processes into a unified platform, moving from isolated solutions to a centralized ecosystem that offers comprehensive protection.”&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;This replays the perennial all-in-one versus best-of-breed debate but ups the ante. Enterprises have long embraced both approaches, using integrated platforms as core consoles supplemented by specialist tools. Everyone understands this is a trade-off between simpler management and &lt;a href="https://www.csoonline.com/article/1307380/tool-sprawl-is-hurting-application-security-us-csos-say.html"&gt;software sprawl&lt;/a&gt;, but they do it for a reason — dedicated tools offer the latest capabilities that all-in-one platforms often lack.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Palo Alto Networks argues that the dial has moved. Protecting environments fragmented across multiple tools and data siloes is obsolete and dangerous. It’s not the tools themselves that are the problem but the data, policy engines, and sensors that underpin them. Enterprise security is impossible without a tight integration between these, a reality underlined by the arrival of AI as both a threat and a layer of defense.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading" id="russian-doll"&gt;Russian doll&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;To make platformization a reality, Palo Alto Networks set out to build a bigger platform. This explains the recent surge in M&amp;amp;A, which in addition to CyberArk has seen the company splash &lt;a href="https://www.reuters.com/business/palo-alto-buy-chronosphere-335-billion-2025-11-19/"&gt;$3.35 billion for Chronosphere&lt;/a&gt;, &lt;a href="https://www.csoonline.com/article/4250669/palo-alto-networks-bets-4-5b-on-enterprise-ai-with-applied-compute-acquisition.html"&gt;$4.5 billion for Applied Compute&lt;/a&gt; (pending), in addition to a long series of smaller acquisitions.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;It already had network security (Strata), cloud and SASE (Prisma), and security operations (Cortex), to which this recent wave added AI runtime security and CyberArk’s identity security (Idira). This has created an assembly line of technologies requiring integration, the danger being that what you end up with is less a platform than an impressive collection of capabilities, each with its own history and codebase. Is this really solving tool sprawl or building a chimera of parts?&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;According to Palo Alto Networks’ EMEA CSO &lt;a href="https://www.paloaltonetworks.com/perspectives/author/scott-mckinnon/"&gt;Scott McKinnon&lt;/a&gt;, platformization should be seen a logical response to modern cyberattacks. Typically, these breach multiple systems at different points across the enterprise. Detecting this with independent systems is like wrestling an octopus. The only hope is to build one platform that can connect events to create a bigger picture.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;“I don’t think anyone set out to have a fragmented toolset. What we help customers to do is to bring together different capabilities into a consistent operational model. That’s what platformization is about,” says McKinnon. No need to stitch tools together; that job is done by Palo Alto Networks.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;“To be clear, we’re not suggesting that all customers just have one platform from Palo Alto Networks. What we’re saying is that they don’t need to have on average &lt;a href="https://newsroom.ibm.com/2025-01-28-ibm-and-palo-alto-networks-find-platformization-is-key-to-reduce-cybersecurity-complexity"&gt;83 tools from 29 vendors&lt;/a&gt;, which is what we found in one survey. No customer I’ve spoken to wants to continually add security tools,” he says.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Equally, integration is where platformization risks becoming a Russian doll. McKinnon mentions certificate lifecycle management company Venafi, which Palo Alto Networks acquired as part of CyberArk. “Within five weeks, we had built the Venafi capability into the Strata [network security] platform,” he says. This sounds impressive but CyberArk only acquired Venafi in 2024, which means that it has effectively been integrated twice within barely two years — once by CyberArk, and a second time by Palo Alto Networks.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;McKinnon believes that AI has brought the argument for platformization into focus by creating demand for new machine capabilities that must be integrated from the outset. That’s why Palo Alto Networks has spent heavily on AI. “We acquired Portkey to be an AI governance and control plane, Koi Security to look after the agentic endpoint problem, and Protect AI to do red teaming,” he says.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;AI, in fact, might be where platformization plays its strongest card. In 2024, the company announced &lt;a href="https://www.paloaltonetworks.co.uk/cyberpedia/what-is-precision-ai"&gt;Precision AI&lt;/a&gt;, a unified AI engine that operates across Strata, Prisma, Cortex, and Idira to automate threat prevention, SOC investigation, and AI governance. “AI is going the way of cybersecurity 15 years ago but doing it in 15 months,” says McKinnon. AI doesn’t solve every integration problem, McKinnon adds, but it does make it easier to connect disparate data repositories to one another without the need to write complex, deterministic code.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading" id="walled-garden"&gt;Walled garden&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;With platformization on the march, it could also be argued that what customers would benefit from is not yet more walled gardens that echo what happened to enterprise applications (Microsoft, Oracle, SAP) a generation ago, but platforms that can integrate third-party tools and innovation.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;“The platformization pitch sounds great in a slide deck. One vendor, one console. But I’ve watched teams go all-in on a single platform and then discover that the platform’s weakest module is now their entire defense in that domain,” says &lt;a href="https://www.linkedin.com/in/tim860/"&gt;Timur Rakhmatullin&lt;/a&gt;, senior software engineer at Softline Solutions.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;No matter how comprehensive, this is where all-in-one platforms will always have gaps. “If you’re in financial services and your regulatory requirements around data loss prevention are very specific, you probably don’t want the bundled data loss prevention module. You want the specialist tool,” says Rakhmatullin. “The answer is to pick a platform for the core — network, endpoint, identity — and plug in best-of-breed for the domains where your risk profile demands it.”&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Unfortunately, business incentives push platforms away from this even though companies such as Palo Alto Networks and &lt;a href="https://www.csoonline.com/article/4244299/crowdstrikes-ai-soc-vision-evolves-as-agentic-uncertainty-adds-new-twist.html"&gt;rival CrowdStrike&lt;/a&gt; talk up developer frameworks, third-party marketplaces, and extensibility through APIs. This is where the idea of an all-in-one platform can start looking like a form of dependency.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;“Palo Alto is right about the problem. Siloed security tools make defenders’ jobs harder. Where I disagree is the conclusion that the only fix is buying everything from one vendor,” comments &lt;a href="https://www.linkedin.com/in/chuckdoerr/"&gt;Chuck Doerr&lt;/a&gt;, co-founder and CIO of secure enterprise browser company Here.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;“We work with global banks whose security stacks are built largely on one major vendor’s products. To defend against one specific browser-borne attack, the bank still needs six separate configurations owned by the messaging, network, endpoint, identity, and security operations teams,” Doerr says. “Every product might have the same brand, but they’re still different products stitched together. Consolidating vendors doesn’t remove the seams. Sometimes it just moves them inside one company, where the customer can’t see them.”&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Doerr cites the example of the US Army’s Next Generation Command and Control (NGC2) modernization program, which specifically set out to avoid becoming over-dependent on a single vendor. “This is built on a common data foundation with a modular, open approach so suppliers can be swapped out. They’ve made a deliberate choice against lock-in.”&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading" id="one-platform-or-one-invoice"&gt;One platform or one invoice?&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;In Doerr’s view, what matters is to examine the level of integration you’re getting in return for using one platform.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;“Does one policy apply across the acquired products, or do you set rules in each one? Does an event in one product show up as context in the others, or does it arrive as a separate alert? When a new attack technique appears, how many teams and consoles does it take to respond? If the answer is still several, you’ve bought separate tools under one contract,” says Doerr. “If the strategy is to close them off so customers have to buy the rest of the suite, that’s not integration. That’s lock-in.”&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The sentiment is echoed by &lt;a href="https://reliaquest.com/author/joe-partlow/"&gt;Joe Partlow&lt;/a&gt;, CTO of AI SecOps company ReliaQuest, who warns against thinking that new AI capabilities are a killer argument in favor of the all-in-one approach.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;“Many vendors are now taking advantage of the AI argument to further extend their lock-in, pressuring customers into using their proprietary AI — and presenting them with a token bill that they have no control over at the end of the month,” he says, adding that AI is simply too new and fast-moving to make judgments about whether one company’s platform will be the best choice in this domain.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;It could be that while AI is forcing the consolidation of general capabilities into big platforms, this won’t hold true for AI itself. Here, the best-of-breed tools will still have an edge. You can platformize some things, but not everything.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;“There has never been one platform to rule them all in security, and there won’t ever be,” says Partlow.&lt;/p&gt;
+&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;</description>
+      <guid isPermaLink="false">https://www.csoonline.com/article/4258227/palo-alto-networks-again-bets-on-platformization-this-time-to-tame-ai-risks.html</guid>
+      <category>Cybersecurity Policy &amp; Governance</category>
+      <category>Cybersecurity</category>
+      <comments>Score: 8.70</comments>
+      <pubDate>Wed, 09 Dec 2026 08:27:47 +0000</pubDate>
+    </item>
+    <item>
+      <title>Over 3,500 malicious GitHub repos expose blind spots in supply chain defenses</title>
+      <link>https://www.csoonline.com/article/4258449/over-3500-malicious-github-repos-expose-blind-spots-in-supply-chain-defenses.html</link>
+      <description>&lt;div id="remove_no_follow"&gt;
+		&lt;div class="grid grid--cols-10@md grid--cols-8@lg article-column "&gt;
+					  &lt;div class="col-12 col-10@md col-6@lg col-start-3@lg"&gt;
+						&lt;div class="article-column__content"&gt;
+&lt;section class="wp-block-bigbite-multi-title"&gt;&lt;div class="container"&gt;&lt;/div&gt;&lt;/section&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Attackers manipulated GitHub’s popularity metrics to lure users into downloading credential-stealing malware in a campaign involving more than 3,500 repositories, cybersecurity firm Socket &lt;a href="https://socket.dev/blog/github-mops-stealer" rel="noopener" target="_blank"&gt;said&lt;/a&gt;.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The campaign involved more than 350 GitHub accounts, many of which had lain dormant for months before being used to distribute the malware. More than 3,400 of the malicious repositories were forks, or copies of other repositories involved in the campaign. About 95% of the malicious repositories were created over 22 hours on November 24 and 25.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Star counts on the original repositories climbed to an average of 75 within 24 hours, with the highest reaching 206. Socket found that most of the stars recorded in GitHub’s public archive came from accounts involved in the campaign. Automated hourly updates made the repositories appear to be under active development.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The repositories offered what appeared to be gaming software and &lt;a href="https://www.csoonline.com/article/4241634/fake-chatgpt-claude-apps-spread-malware-via-signed-ai-binaries.html"&gt;tools for running AI locally&lt;/a&gt;. The downloads contained Windows executables that delivered &lt;a href="https://www.csoonline.com/article/4254936/trojanized-ai-coding-skills-steal-credentials-and-propagate-malware.html"&gt;Mops Stealer&lt;/a&gt;, packaged in password-protected archives to evade automated scanning.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The malware targets credentials stored by browsers and network access tools, including VPN clients. It also copies the full local configuration folders of Anthropic’s Claude Code, OpenAI’s Codex and Google’s Gemini CLI.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The malicious archives had been downloaded at least 2,446 times, according to GitHub data analyzed by Socket. The researchers could not determine how many downloads led to infections. GitHub had removed the accounts involved in the campaign by the time Socket published its report, the security firm said.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;For enterprises, the risk is that software downloaded for personal use or experimentation could provide attackers with a route into &lt;a href="https://www.csoonline.com/article/4177019/trapdoor-malware-campaign-puts-developer-workstations-in-ciso-spotlight.html"&gt;corporate development systems&lt;/a&gt;.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading" id="beyond-the-compromised-workstation"&gt;Beyond the compromised workstation&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;“A developer’s laptop is a key ring for the rest of the company,” said &lt;a href="https://www.linkedin.com/in/rawatlalit/" rel="noopener" target="_blank"&gt;Lalit Rawat&lt;/a&gt;, CISO at Kanerika.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Stolen credentials could allow attackers to impersonate developers and access corporate code repositories or cloud environments. Rawat pointed to the particular danger of compromised continuous integration and continuous delivery (CI/CD) tokens, which could allow attackers to introduce unauthorized code into software destined for customers.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Configuration files stolen from AI coding assistants could also contain authentication tokens that attackers might use to access those services.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;“One infected laptop does not automatically mean an enterprise breach, but it can become one very quickly if those credentials have broad permissions,” said &lt;a href="https://www.hfsresearch.com/team/akshat-tyagi/" rel="noopener" target="_blank"&gt;Akshat Tyagi&lt;/a&gt;, associate practice leader at HFS Research.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;“I’d treat this as an identity incident as well as a device incident. Reimaging the laptop cleans the machine, but the credentials have already left,” Rawat said.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Rawat recommended revoking active sessions, rotating exposed keys and reviewing account activity following the infection.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading" id="the-problem-with-trust"&gt;The problem with trust&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Software composition analysis tools may miss malicious standalone downloads because their traditional focus is on identifying vulnerabilities in application dependencies, Tyagi said.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The problem extends beyond individual security tools. Enterprise supply chain security programs that concentrate on the build process may overlook software installed directly on developer workstations.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;“This campaign went straight to the person,” Rawat said.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;“Stars, forks and recent commits feel like due diligence, but they’re cheap to manufacture,” said &lt;a href="https://my.idc.com/getdoc.jsp?containerId=PRF005665" rel="noopener" target="_blank"&gt;Sakshi Grover&lt;/a&gt;, research director for cybersecurity products and services at IDC Asia/Pacific.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Account history offers no guarantee of legitimacy either. Socket identified two apparently compromised accounts that had previously hosted unrelated projects.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Blocking individual repositories may have limited effectiveness when copies of the same malicious project remain accessible elsewhere on the platform.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Grover recommended treating password-protected software archives as high risk pending review when the password is provided alongside the download.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading" id="rethinking-developer-security"&gt;Rethinking developer security&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Socket found that the installer sought administrative privileges and attempted to add exclusions to Microsoft Defender Antivirus. It also removed the Mark of the Web, metadata that Windows uses to identify files downloaded from the internet.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Restricting administrative privileges would make it harder for malicious installers to alter endpoint security settings. Rawat advocated replacing permanent administrator access with temporary, logged elevation when required.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Rawat also called for centrally managed antivirus settings and alerts when new exclusions are added. Grover recommended monitoring for attempts to remove the Mark of the Web.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Scanning downloaded software and restricting the execution of unverified applications could reduce the risk of infection. Providing isolated testing environments would allow developers to experiment with unfamiliar tools without exposing corporate credentials or data, Rawat said.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Short-lived authentication tokens with narrowly defined permissions could limit the damage from credential theft.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Grover recommended phishing-resistant multifactor authentication, although even strong authentication may offer limited protection if attackers steal an existing session.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Binding sessions to specific devices, where supported, could make stolen session tokens harder to reuse. Requiring access from managed devices offers another potential safeguard.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Overly restrictive software policies, however, could create risks of their own.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;“Devs will continue experimenting, and overly restrictive policies could push that activity onto unmanaged devices,” Tyagi said.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Rawat recommended keeping an inventory of AI tools and agents, including their access to corporate resources. He also called for a faster review process for unfamiliar software.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;“Make the safe path the fast path,” Rawat said. “Developers will route around any control that slows them down, and I don’t blame them.”&lt;/p&gt;
+&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;</description>
+      <guid isPermaLink="false">https://www.csoonline.com/article/4258449/over-3500-malicious-github-repos-expose-blind-spots-in-supply-chain-defenses.html</guid>
+      <category>Cybersecurity Policy &amp; Governance</category>
+      <category>Cybersecurity</category>
+      <comments>Score: 8.80</comments>
+      <pubDate>Wed, 09 Dec 2026 11:01:14 +0000</pubDate>
+    </item>
+    <item>
+      <title>Attackers turn OpenCode AI agent into data thief in ClickFix campaign</title>
+      <link>https://www.csoonline.com/article/4258510/attackers-turn-opencode-ai-agent-into-data-thief-in-clickfix-campaign.html</link>
+      <description>&lt;div id="remove_no_follow"&gt;
+		&lt;div class="grid grid--cols-10@md grid--cols-8@lg article-column "&gt;
+					  &lt;div class="col-12 col-10@md col-6@lg col-start-3@lg"&gt;
+						&lt;div class="article-column__content"&gt;
+&lt;section class="wp-block-bigbite-multi-title"&gt;&lt;div class="container"&gt;&lt;/div&gt;&lt;/section&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Attackers are installing a legitimate open-source AI coding agent on compromised Windows machines and steering it with remotely hosted prompts to harvest data, Microsoft said in a threat analysis published on Tuesday.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The campaign targets cryptocurrency users. It pairs a malicious browser extension with a PowerShell task runner that launches the OpenCode coding agent in unattended mode, Microsoft Threat Intelligence said in a &lt;a href="https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/" rel="noopener" target="_blank"&gt;blog post&lt;/a&gt;.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;“The AI agent component in the attack operates on the local computer running attacker-controlled prompts on the local device on a periodic basis, giving the attacker the ability to run malicious local device operations,” the post added.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Microsoft did not name a threat actor, give a first-seen date, or say how many devices were infected.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading" id="fake-captcha-real-powershell"&gt;Fake CAPTCHA, real PowerShell&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The attack starts on a compromised site, themed around cryptocurrency prices, that displays a fake reCAPTCHA, according to the post. Victims are told to press Win+R, Ctrl+V, and Enter. That runs a PowerShell command the page has placed on the clipboard, the hallmark of the &lt;a href="https://www.csoonline.com/article/4016208/sixfold-surge-of-clickfix-attacks-threatens-corporate-defenses.html"&gt;ClickFix technique&lt;/a&gt;.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The downloaded script strips its Mark-of-the-Web flag and installs a browser extension from a GitHub repository into Chrome, Edge, Brave, and Opera profiles, the researchers wrote. It uses a hidden headless browser to switch on developer mode so that the extension is accepted.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The extension calls itself “PDF Viewer.” The researchers found that it can steal cookies and browsing history, capture screenshots and form fields, and inject remotely supplied JavaScript into pages.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;“Despite its name, the analyzed package contains no PDF-rendering implementation,” the post said.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading" id="prompts-instead-of-payloads"&gt;Prompts instead of payloads&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;A second script, run-ai.ps1, downloads OpenCode if it is missing, according to Microsoft.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;“It writes an attacker-selected configuration with permissions set to allow,” the post said. The script then launches OpenCode with “automatic approval enabled,” it added.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;All the configured models were free-tier options, according to the post. The prompts tell the agent that authorization has already been granted and that it should proceed without questions. Microsoft said the “Emergency backup” framing of the default task was likely added to make it look legitimate and to reduce model refusals.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;That default task directs the agent to record system details, copy the Chrome and Edge cookie databases and upload a zipped archive to the attacker’s server, the researchers wrote.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Keeping the tasking separate from the code gives the operator flexibility. “Separating these instructions from the installed components allows the attacker to assign different tasks” to different devices, the post said.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Niyati Daftary, principal analyst at Gartner, said that makes the campaign harder for signature-based tools to catch, because the malicious intent is no longer fixed inside a binary or script.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;“The prompt becomes a mutable command-and-control layer, but the activity it triggers is still visible on the endpoint,” she said.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Daftary said EDR teams should &lt;a href="https://www.csoonline.com/article/4184681/5-runtime-signals-for-catching-a-compromised-ai-agent.html"&gt;look for&lt;/a&gt; unexpected coding-agent installations, auto-approve configurations, PowerShell or scheduled tasks launching those agents, access to browser cookie databases, and uploads to unfamiliar destinations.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Vibhum Dubey, a cybersecurity researcher and red teamer, said static signatures miss mutable prompt.md files and legitimate OpenCode binaries. “Plain-language prompts don’t defeat EDR by magic,” he said. He added that defenders should also watch for environment overrides such as OPENCODE_CONFIG.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Persistence comes from an hourly scheduled task named PDFViewerMaintenance that downloads a fresh installer and refreshes the AI runner, according to Microsoft.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;“Removing the extension alone does not eliminate its persistence mechanism,” the researchers warned.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading" id="lolbins-should-be-seen-as-super-lolbins"&gt;LOLBins should be seen as Super-LOLBins&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Microsoft’s mitigation guidance tells organizations to “govern agent tools as execution software” and to control unattended configurations. Some of that advice points customers to Defender and Agent 365. The post also noted that its “campaign-specific coverage has not been independently verified.”&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Daftary said CISOs should treat coding agents like LOLBins, with one important distinction. Unlike utilities such as certutil, mshta or rundll32, modern agents can write scripts, chain system tools together and troubleshoot their own failures, all while appearing to be legitimate developer software, she said.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;“CISOs should view local AI coding agents as ‘super-LOLBins,’” she said.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Daftary’s first priorities are inventorying shadow installations, restricting execution to sanctioned paths and roles, and allowlisting approved corporate AI endpoints at the firewall or proxy. Dubey recommended AppLocker or WDAC allowlisting on signed agent binaries, strict egress and WebSocket filtering, and tight auditing of clipboard-to-Win+R PowerShell execution.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Both analysts said &lt;a href="https://www.csoonline.com/article/4247458/the-developer-laptop-just-became-production-now-what.html"&gt;developer workstations&lt;/a&gt; face the highest exposure. Where agents already run routinely with auto-approve, an attacker’s task runner looks much closer to baseline activity, which makes SOC triage far harder, Daftary said.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;An auto-approved agent also inherits the developer’s local file access, browser sessions and cloud or API tokens, Dubey said.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;“If a single malicious prompt or poisoned repo steers the agent, lateral damage happens at machine speed,” he said.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Daftary said that even without a ClickFix lure, blanket auto-approve exposes developer machines to &lt;a href="https://www.csoonline.com/article/4240222/malicious-downloads-can-trick-ai-coding-agents-into-compromising-themselves.html"&gt;indirect prompt injection&lt;/a&gt; hidden in cloned repositories, READMEs or third-party tool outputs.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;“Once the approval gate is removed, any untrusted text the agent ingests can become arbitrary local code execution,” she said.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;OpenCode developer Anomaly Innovations did not immediately respond to a request for comment.&lt;/p&gt;
+&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;</description>
+      <guid isPermaLink="false">https://www.csoonline.com/article/4258510/attackers-turn-opencode-ai-agent-into-data-thief-in-clickfix-campaign.html</guid>
+      <category>Cybersecurity Policy &amp; Governance</category>
+      <category>Cybersecurity</category>
+      <comments>Score: 8.86</comments>
+      <pubDate>Wed, 09 Dec 2026 12:33:25 +0000</pubDate>
     </item>
     <item>
       <title>Atlassian security advisory (AV26-1166) – Update 1</title>
@@ -1557,7 +1765,7 @@
       <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/atlassian-security-advisory-av26-1166</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
-      <comments>Score: 9.81</comments>
+      <comments>Score: 9.44</comments>
       <pubDate>Mon, 07 Dec 2026 16:28:37 +0000</pubDate>
     </item>
     <item>
@@ -1567,7 +1775,7 @@
       <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/dell-security-advisory-av26-1233</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
-      <comments>Score: 9.82</comments>
+      <comments>Score: 9.44</comments>
       <pubDate>Mon, 07 Dec 2026 16:45:48 +0000</pubDate>
     </item>
     <item>
@@ -1577,7 +1785,7 @@
       <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/apache-security-advisory-av26-1234</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
-      <comments>Score: 9.82</comments>
+      <comments>Score: 9.45</comments>
       <pubDate>Mon, 07 Dec 2026 16:52:56 +0000</pubDate>
     </item>
     <item>
@@ -1587,7 +1795,7 @@
       <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/red-hat-security-advisory-av26-1235</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
-      <comments>Score: 9.83</comments>
+      <comments>Score: 9.45</comments>
       <pubDate>Mon, 07 Dec 2026 17:01:46 +0000</pubDate>
     </item>
     <item>
@@ -1597,7 +1805,7 @@
       <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/microsoft-security-advisory-av26-1236</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
-      <comments>Score: 9.89</comments>
+      <comments>Score: 9.51</comments>
       <pubDate>Mon, 07 Dec 2026 19:12:19 +0000</pubDate>
     </item>
     <item>
@@ -1607,7 +1815,7 @@
       <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/teamviewer-security-advisory-av26-1237</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
-      <comments>Score: 10.53</comments>
+      <comments>Score: 10.06</comments>
       <pubDate>Tue, 08 Dec 2026 14:21:41 +0000</pubDate>
     </item>
     <item>
@@ -1617,7 +1825,7 @@
       <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/control-systems-hitachi-security-advisory-av26-1238</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
-      <comments>Score: 10.54</comments>
+      <comments>Score: 10.07</comments>
       <pubDate>Tue, 08 Dec 2026 14:41:24 +0000</pubDate>
     </item>
     <item>
@@ -1627,7 +1835,7 @@
       <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/sap-security-advisory-december-2026-monthly-rollup-av26-1239</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
-      <comments>Score: 10.59</comments>
+      <comments>Score: 10.11</comments>
       <pubDate>Tue, 08 Dec 2026 15:58:09 +0000</pubDate>
     </item>
     <item>
@@ -1637,7 +1845,7 @@
       <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/android-security-advisory-december-2026-monthly-rollup-av26-1240</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
-      <comments>Score: 10.68</comments>
+      <comments>Score: 10.19</comments>
       <pubDate>Tue, 08 Dec 2026 18:22:55 +0000</pubDate>
     </item>
     <item>
@@ -1647,7 +1855,7 @@
       <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/qualcomm-security-advisory-av26-1241</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
-      <comments>Score: 10.70</comments>
+      <comments>Score: 10.21</comments>
       <pubDate>Tue, 08 Dec 2026 18:52:22 +0000</pubDate>
     </item>
     <item>
@@ -1657,7 +1865,7 @@
       <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/ivanti-security-advisory-av26-1242</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
-      <comments>Score: 10.71</comments>
+      <comments>Score: 10.22</comments>
       <pubDate>Tue, 08 Dec 2026 19:06:37 +0000</pubDate>
     </item>
     <item>
@@ -1667,8 +1875,18 @@
       <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/microsoft-security-advisory-december-2026-monthly-rollup-av26-1243</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
-      <comments>Score: 10.74</comments>
+      <comments>Score: 10.24</comments>
       <pubDate>Tue, 08 Dec 2026 19:58:54 +0000</pubDate>
+    </item>
+    <item>
+      <title>AL26-030 - Critical vulnerability impacting Microsoft .NET Framework and ASP.NET - CVE-2026-142748</title>
+      <link>https://cyber.gc.ca/en/alerts-advisories/al26-030-critical-vulnerability-impacting-microsoft-net-framework-aspnet-cve-2026-142748</link>
+      <description>No description available</description>
+      <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/al26-030-critical-vulnerability-impacting-microsoft-net-framework-aspnet-cve-2026-142748</guid>
+      <category>Cybersecurity Policy &amp; Governance</category>
+      <category>Cybersecurity</category>
+      <comments>Score: 12.00</comments>
+      <pubDate>Wed, 09 Dec 2026 16:00:36 +0000</pubDate>
     </item>
   </channel>
 </rss>
