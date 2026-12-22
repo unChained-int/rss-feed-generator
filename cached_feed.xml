@@ -8,17 +8,7 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>Python Security Feed Aggregator</generator>
     <language>en</language>
-    <lastBuildDate>Mon, 21 Dec 2026 21:31:02 +0000</lastBuildDate>
-    <item>
-      <title>MongoDB security advisory (AV26-1261)</title>
-      <link>https://cyber.gc.ca/en/alerts-advisories/mongodb-security-advisory-av26-1261</link>
-      <description>No description available</description>
-      <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/mongodb-security-advisory-av26-1261</guid>
-      <category>Cybersecurity Policy &amp; Governance</category>
-      <category>Cybersecurity</category>
-      <comments>Score: 7.30</comments>
-      <pubDate>Fri, 11 Dec 2026 13:49:54 +0000</pubDate>
-    </item>
+    <lastBuildDate>Tue, 22 Dec 2026 03:06:17 +0000</lastBuildDate>
     <item>
       <title>PostgreSQL security advisory (AV26-1262)</title>
       <link>https://cyber.gc.ca/en/alerts-advisories/postgresql-security-advisory-av26-1262</link>
@@ -26,107 +16,17 @@
       <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/postgresql-security-advisory-av26-1262</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
-      <comments>Score: 7.32</comments>
+      <comments>Score: 7.31</comments>
       <pubDate>Fri, 11 Dec 2026 20:19:21 +0000</pubDate>
     </item>
     <item>
-      <title>Redis breach exposes customer backups and CI/CD secrets across GitHub repos</title>
-      <link>https://www.csoonline.com/article/4262596/redis-breach-exposes-customer-backups-and-ci-cd-secrets-across-github-repos.html</link>
-      <description>&lt;div id="remove_no_follow"&gt;
-		&lt;div class="grid grid--cols-10@md grid--cols-8@lg article-column "&gt;
-					  &lt;div class="col-12 col-10@md col-6@lg col-start-3@lg"&gt;
-						&lt;div class="article-column__content"&gt;
-&lt;section class="wp-block-bigbite-multi-title"&gt;&lt;div class="container"&gt;&lt;/div&gt;&lt;/section&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Redis has disclosed a breach of its development systems in which an attacker took backup data from 26 customer databases and ran secret-stealing workflows in its GitHub repositories.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The intrusion began in a service the company uses to manage software test results.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;“To date, we have no confirmed tampering of Redis packages or container images in the distribution logs and Docker Hub activity we reviewed,” Redis said in a &lt;a href="https://redis.io/blog/security-incident-redis-development-systems-122026/" rel="noopener" target="_blank"&gt;blog post&lt;/a&gt; describing the incident.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;According to the post, the attacker retrieved 8.4 MB of backup data from 26 entry-level databases that customers had bought through third party services and that were held in Redis-managed storage. Redis said the exposure does not extend to any other tier, and that it has contacted the owners of all affected databases directly.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The attacker also used compromised GitHub tokens to plant malicious workflows in nine public repositories, including projects that provide features in Redis 8 and Redis Stack. &lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading" id="attack-moved-from-a-test-service-into-github"&gt;Attack moved from a test service into GitHub&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Redis said the attacker gained access to the test results service on December 13, and later that day used a compromised access key to read stored credentials. The company did not say how the attacker got into the service.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;“On December 14, an attacker used compromised GitHub tokens to add malicious workflows to public and internal Redis repositories,” the post said. In internal repositories, credentials were exposed in job output and, in some cases, written to files.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;By December 15, Redis had disabled GitHub Actions across 208 repositories in its incident inventory.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Software supply chain security company Aikido Security, which &lt;a href="https://www.aikido.dev/blog/redis-github-accounts-compromised" rel="noopener" target="_blank"&gt;reported the GitHub activity&lt;/a&gt; separately, said the attacker used the accounts of two Redis engineers. According to Aikido, the workflows were pushed between 18:45 and 19:00 UTC on December 14 to repositories including RediSearch, RedisJSON and RedisTimeSeries. The branches were deleted after each push.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Aikido said one version of the workflow hex-encoded every secret available to the job and printed it to the public job log. Anyone who read those logs before the runs were deleted may also hold the secrets, the company warned.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Redis said the attacker also read files in its Redis Software distribution storage, but audit records from December 14 showed no writes or deletions.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The company revoked the compromised GitHub tokens on December 14.&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading" id="second-vendor-pipeline-breach-this-month"&gt;Second vendor pipeline breach this month&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;This incident follows a December 5 attack in which two HashiCorp bot accounts &lt;a href="https://www.csoonline.com/article/4257890/why-the-hashicorp-breach-is-more-dangerous-than-a-source-code-compromise.html" target="_blank"&gt;pushed similar secret-stealing workflows&lt;/a&gt; to 12 HashiCorp repositories. And in November, stolen credentials for 4,837 GitHub accounts were used to &lt;a href="https://www.csoonline.com/article/4248672/thousands-of-github-repos-hit-with-secret-stealing-malware.html" target="_blank"&gt;plant a CI secret stealer&lt;/a&gt; across tens of thousands of repositories. Neither Redis nor Aikido has linked the Redis attack to those campaigns.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;In the Redis attack, the workflows used GitHub’s &lt;em&gt;toJSON(secrets)&lt;/em&gt; expression to collect “all secrets available to the job,” according to Aikido. Aikido said it had not confirmed that the attacker obtained the secrets, but assessed that the workflows likely ran and the secrets were likely taken.&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading" id="credential-rotation-still-under-way"&gt;Credential rotation still under way&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Redis said “a limited number of credentials” were exposed. It has replaced three GitHub App release keys, for Redis JSON, Redis Time Series and Redis Bloom, and revoked the old keys. Rotation of the Redis APT repository signing key “is underway,” the post added.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Cloud access keys, AI service credentials and the crates.io publishing token for the &lt;em&gt;jsonpath_rs&lt;/em&gt; Rust crate remain under review, according to Redis. It did not immediately respond to CSO’s questions on whether those credentials have since been rotated, how the attacker first gained access, or what the exposed backups contained.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Redis Cloud Terraform provider version 2.21.0 was published during the attack, but Redis said a GitHub audit confirmed the malicious workflow was never pushed to the provider repository, and that verification of the release against source and build records is pending.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The company advised customers to contact Redis Support about planned upgrades, version pinning or auto-update settings, and to keep APT signature verification enabled. Aikido went further, telling users to pin Redis packages, images, Helm charts and Terraform providers to versions released before December 14, and to treat the exposed secrets as “held by the attacker” until Redis confirms rotation.&lt;/p&gt;
-&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;</description>
-      <guid isPermaLink="false">https://www.csoonline.com/article/4262596/redis-breach-exposes-customer-backups-and-ci-cd-secrets-across-github-repos.html</guid>
-      <category>Cybersecurity Policy &amp; Governance</category>
+      <title>Alleged ShinyHunters Members Indicted as Murder-for-Hire Details Emerge</title>
+      <link>https://krebsonsecurity.com/2026/12/alleged-shinyhunters-members-indicted-as-murder-for-hire-details-emerge/</link>
+      <description>The Department of Justice (DOJ) today unsealed an indictment against two French nationals wanted for alleged involvement with ShinyHunters, a prolific data theft and cyber extortion group. Meanwhile, the alleged leader of the cybercrime gang faced murder-for-hire charges in a Netherlands court today, where he was accused of plotting to kill one of the French suspects and a security researcher at Google.</description>
+      <guid isPermaLink="false">https://krebsonsecurity.com/2026/12/alleged-shinyhunters-members-indicted-as-murder-for-hire-details-emerge/</guid>
       <category>Cybersecurity</category>
-      <comments>Score: 7.37</comments>
-      <pubDate>Thu, 17 Dec 2026 14:42:10 +0000</pubDate>
+      <comments>Score: 7.46</comments>
+      <pubDate>Mon, 21 Dec 2026 23:05:56 +0000</pubDate>
     </item>
     <item>
       <title>How Europe tracks down its wanted fugitives</title>
@@ -136,37 +36,7 @@
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
       <comments>Score: 7.52</comments>
-      <pubDate>Mon, 21 Dec 2026 19:31:02 +0000</pubDate>
-    </item>
-    <item>
-      <title>New EU-wide system helps police identify suspects known across borders</title>
-      <link>https://www.europol.europa.eu/media-press/newsroom/news/new-eu-wide-system-helps-police-identify-suspects-known-across-borders</link>
-      <description>Today marks the launch of the European Police Record Index System (EPRIS), a new tool enabling law enforcement authorities across the European Union to search the police record indexes of other Member States in a single search.Enabled by Europol, the system replaces the need for time-consuming manual requests to individual Member States to establish whether they hold police records on...</description>
-      <guid isPermaLink="false">https://www.europol.europa.eu/media-press/newsroom/news/new-eu-wide-system-helps-police-identify-suspects-known-across-borders</guid>
-      <category>Cybersecurity Policy &amp; Governance</category>
-      <category>Cybersecurity</category>
-      <comments>Score: 7.52</comments>
-      <pubDate>Mon, 21 Dec 2026 19:31:02 +0000</pubDate>
-    </item>
-    <item>
-      <title>Europol leads major Referral Action Day against online hate speech across Europe</title>
-      <link>https://www.europol.europa.eu/media-press/newsroom/news/europol-leads-major-referral-action-day-against-online-hate-speech-across-europe</link>
-      <description>Europol, in collaboration with national authorities from 12 countries, this week conducted a Referral Action Day (RAD) targeting illegal online hate speech, including racism, xenophobia, antisemitism, anti-Muslim rhetoric, and hate speech based on sexual orientation, gender identity, disability, and other protected characteristics.This operation, co-led by Belgium and Ireland, builds on Europol’s ongoing efforts to combat the spread of violent extremist...</description>
-      <guid isPermaLink="false">https://www.europol.europa.eu/media-press/newsroom/news/europol-leads-major-referral-action-day-against-online-hate-speech-across-europe</guid>
-      <category>Cybersecurity Policy &amp; Governance</category>
-      <category>Cybersecurity</category>
-      <comments>Score: 7.52</comments>
-      <pubDate>Mon, 21 Dec 2026 19:31:02 +0000</pubDate>
-    </item>
-    <item>
-      <title>One security in focus: Europol announces its 2026 photo competition winner</title>
-      <link>https://www.europol.europa.eu/media-press/newsroom/news/one-security-in-focus-europol-announces-its-2026-photo-competition-winner</link>
-      <description>Europol has announced the winner of Capture26, this year’s edition of its annual photo competition. Hundreds of submissions were received from across the EU and beyond, showcasing the excellent work of law enforcement officers, from daring rescue missions in the French Alps and intense, smoke-filled exercises in Finland to the dismantling of illegal mining sites in Brazil.Jesús Eduardo Sanz Rodriguez...</description>
-      <guid isPermaLink="false">https://www.europol.europa.eu/media-press/newsroom/news/one-security-in-focus-europol-announces-its-2026-photo-competition-winner</guid>
-      <category>Cybersecurity Policy &amp; Governance</category>
-      <category>Cybersecurity</category>
-      <comments>Score: 7.52</comments>
-      <pubDate>Mon, 21 Dec 2026 19:31:02 +0000</pubDate>
+      <pubDate>Tue, 22 Dec 2026 01:06:17 +0000</pubDate>
     </item>
     <item>
       <title>Fake carriers, real losses: organised crime exploits Europe's freight platforms</title>
@@ -176,7 +46,17 @@
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
       <comments>Score: 7.52</comments>
-      <pubDate>Mon, 21 Dec 2026 19:31:02 +0000</pubDate>
+      <pubDate>Tue, 22 Dec 2026 01:06:17 +0000</pubDate>
+    </item>
+    <item>
+      <title>New EU-wide system helps police identify suspects known across borders</title>
+      <link>https://www.europol.europa.eu/media-press/newsroom/news/new-eu-wide-system-helps-police-identify-suspects-known-across-borders</link>
+      <description>Today marks the launch of the European Police Record Index System (EPRIS), a new tool enabling law enforcement authorities across the European Union to search the police record indexes of other Member States in a single search.Enabled by Europol, the system replaces the need for time-consuming manual requests to individual Member States to establish whether they hold police records on...</description>
+      <guid isPermaLink="false">https://www.europol.europa.eu/media-press/newsroom/news/new-eu-wide-system-helps-police-identify-suspects-known-across-borders</guid>
+      <category>Cybersecurity Policy &amp; Governance</category>
+      <category>Cybersecurity</category>
+      <comments>Score: 7.52</comments>
+      <pubDate>Tue, 22 Dec 2026 01:06:17 +0000</pubDate>
     </item>
     <item>
       <title>Major Europol-coordinated operation dismantles hazardous waste trafficking network across Europe</title>
@@ -186,7 +66,27 @@
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
       <comments>Score: 7.52</comments>
-      <pubDate>Mon, 21 Dec 2026 19:31:02 +0000</pubDate>
+      <pubDate>Tue, 22 Dec 2026 01:06:17 +0000</pubDate>
+    </item>
+    <item>
+      <title>Europol leads major Referral Action Day against online hate speech across Europe</title>
+      <link>https://www.europol.europa.eu/media-press/newsroom/news/europol-leads-major-referral-action-day-against-online-hate-speech-across-europe</link>
+      <description>Europol, in collaboration with national authorities from 12 countries, this week conducted a Referral Action Day (RAD) targeting illegal online hate speech, including racism, xenophobia, antisemitism, anti-Muslim rhetoric, and hate speech based on sexual orientation, gender identity, disability, and other protected characteristics.This operation, co-led by Belgium and Ireland, builds on Europol’s ongoing efforts to combat the spread of violent extremist...</description>
+      <guid isPermaLink="false">https://www.europol.europa.eu/media-press/newsroom/news/europol-leads-major-referral-action-day-against-online-hate-speech-across-europe</guid>
+      <category>Cybersecurity Policy &amp; Governance</category>
+      <category>Cybersecurity</category>
+      <comments>Score: 7.52</comments>
+      <pubDate>Tue, 22 Dec 2026 01:06:17 +0000</pubDate>
+    </item>
+    <item>
+      <title>One security in focus: Europol announces its 2026 photo competition winner</title>
+      <link>https://www.europol.europa.eu/media-press/newsroom/news/one-security-in-focus-europol-announces-its-2026-photo-competition-winner</link>
+      <description>Europol has announced the winner of Capture26, this year’s edition of its annual photo competition. Hundreds of submissions were received from across the EU and beyond, showcasing the excellent work of law enforcement officers, from daring rescue missions in the French Alps and intense, smoke-filled exercises in Finland to the dismantling of illegal mining sites in Brazil.Jesús Eduardo Sanz Rodriguez...</description>
+      <guid isPermaLink="false">https://www.europol.europa.eu/media-press/newsroom/news/one-security-in-focus-europol-announces-its-2026-photo-competition-winner</guid>
+      <category>Cybersecurity Policy &amp; Governance</category>
+      <category>Cybersecurity</category>
+      <comments>Score: 7.52</comments>
+      <pubDate>Tue, 22 Dec 2026 01:06:17 +0000</pubDate>
     </item>
     <item>
       <title>English Channel migrant smugglers on shore – 12 arrests across France, Germany, Netherlands and the UK</title>
@@ -196,7 +96,7 @@
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
       <comments>Score: 7.54</comments>
-      <pubDate>Mon, 21 Dec 2026 19:31:02 +0000</pubDate>
+      <pubDate>Tue, 22 Dec 2026 01:06:17 +0000</pubDate>
     </item>
     <item>
       <title>Dell security advisory (AV26-1263)</title>
@@ -205,7 +105,7 @@
       <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/dell-security-advisory-av26-1263</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
-      <comments>Score: 7.64</comments>
+      <comments>Score: 7.60</comments>
       <pubDate>Mon, 14 Dec 2026 13:18:46 +0000</pubDate>
     </item>
     <item>
@@ -215,7 +115,7 @@
       <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/red-hat-security-advisory-av26-1264</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
-      <comments>Score: 7.64</comments>
+      <comments>Score: 7.60</comments>
       <pubDate>Mon, 14 Dec 2026 13:25:50 +0000</pubDate>
     </item>
     <item>
@@ -225,7 +125,7 @@
       <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/progress-security-advisory-av26-1265</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
-      <comments>Score: 7.67</comments>
+      <comments>Score: 7.63</comments>
       <pubDate>Mon, 14 Dec 2026 18:21:14 +0000</pubDate>
     </item>
     <item>
@@ -235,7 +135,7 @@
       <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/apple-security-advisory-av26-1266</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
-      <comments>Score: 7.84</comments>
+      <comments>Score: 7.79</comments>
       <pubDate>Tue, 15 Dec 2026 15:55:37 +0000</pubDate>
     </item>
     <item>
@@ -245,7 +145,7 @@
       <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/gitlab-security-advisory-av26-1267</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
-      <comments>Score: 7.84</comments>
+      <comments>Score: 7.80</comments>
       <pubDate>Tue, 15 Dec 2026 16:09:22 +0000</pubDate>
     </item>
     <item>
@@ -255,7 +155,7 @@
       <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/mozilla-security-advisory-av26-1268</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
-      <comments>Score: 7.87</comments>
+      <comments>Score: 7.82</comments>
       <pubDate>Tue, 15 Dec 2026 18:47:12 +0000</pubDate>
     </item>
     <item>
@@ -266,7 +166,7 @@
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
       <comments>Score: 7.91</comments>
-      <pubDate>Mon, 21 Dec 2026 19:31:02 +0000</pubDate>
+      <pubDate>Tue, 22 Dec 2026 01:06:17 +0000</pubDate>
     </item>
     <item>
       <title>VMware security advisory (AV26-1203) – Update 2</title>
@@ -275,7 +175,7 @@
       <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/vmware-security-advisory-av26-1203</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
-      <comments>Score: 8.07</comments>
+      <comments>Score: 8.01</comments>
       <pubDate>Wed, 16 Dec 2026 14:41:48 +0000</pubDate>
     </item>
     <item>
@@ -285,7 +185,7 @@
       <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/solarwinds-security-advisory-av26-1269</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
-      <comments>Score: 8.07</comments>
+      <comments>Score: 8.01</comments>
       <pubDate>Wed, 16 Dec 2026 14:55:15 +0000</pubDate>
     </item>
     <item>
@@ -295,7 +195,7 @@
       <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/oracle-corporation-security-advisory-av26-1270</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
-      <comments>Score: 8.07</comments>
+      <comments>Score: 8.01</comments>
       <pubDate>Wed, 16 Dec 2026 15:07:39 +0000</pubDate>
     </item>
     <item>
@@ -305,7 +205,7 @@
       <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/google-security-advisory-av26-1271</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
-      <comments>Score: 8.07</comments>
+      <comments>Score: 8.01</comments>
       <pubDate>Wed, 16 Dec 2026 15:14:30 +0000</pubDate>
     </item>
     <item>
@@ -315,7 +215,7 @@
       <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/jetbrains-security-advisory-av26-1272</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
-      <comments>Score: 8.08</comments>
+      <comments>Score: 8.02</comments>
       <pubDate>Wed, 16 Dec 2026 15:31:03 +0000</pubDate>
     </item>
     <item>
@@ -325,7 +225,7 @@
       <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/fortinet-security-advisory-av26-1256</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
-      <comments>Score: 8.11</comments>
+      <comments>Score: 8.05</comments>
       <pubDate>Wed, 16 Dec 2026 18:28:33 +0000</pubDate>
     </item>
     <item>
@@ -335,7 +235,7 @@
       <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/f5-security-advisory-av26-461</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
-      <comments>Score: 8.12</comments>
+      <comments>Score: 8.05</comments>
       <pubDate>Wed, 16 Dec 2026 19:09:15 +0000</pubDate>
     </item>
     <item>
@@ -345,7 +245,7 @@
       <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/sap-security-advisory-november-2026-monthly-rollup-av26-1137</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
-      <comments>Score: 8.12</comments>
+      <comments>Score: 8.06</comments>
       <pubDate>Wed, 16 Dec 2026 19:30:09 +0000</pubDate>
     </item>
     <item>
@@ -355,7 +255,7 @@
       <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/cisco-security-advisory-av26-1273</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
-      <comments>Score: 8.13</comments>
+      <comments>Score: 8.06</comments>
       <pubDate>Wed, 16 Dec 2026 19:44:26 +0000</pubDate>
     </item>
     <item>
@@ -365,7 +265,7 @@
       <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/nokia-security-advisory-av26-1274</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
-      <comments>Score: 8.13</comments>
+      <comments>Score: 8.07</comments>
       <pubDate>Wed, 16 Dec 2026 20:04:09 +0000</pubDate>
     </item>
     <item>
@@ -375,7 +275,7 @@
       <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/microsoft-security-advisory-december-2026-monthly-rollup-av26-1243</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
-      <comments>Score: 8.34</comments>
+      <comments>Score: 8.26</comments>
       <pubDate>Thu, 17 Dec 2026 12:15:06 +0000</pubDate>
     </item>
     <item>
@@ -385,88 +285,8 @@
       <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/veeam-security-advisory-av26-777</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
-      <comments>Score: 8.34</comments>
+      <comments>Score: 8.26</comments>
       <pubDate>Thu, 17 Dec 2026 12:19:47 +0000</pubDate>
-    </item>
-    <item>
-      <title>Barracuda security advisory (AV26-1275) – Update 1</title>
-      <link>https://cyber.gc.ca/en/alerts-advisories/barracuda-security-advisory-av26-1275</link>
-      <description>No description available</description>
-      <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/barracuda-security-advisory-av26-1275</guid>
-      <category>Cybersecurity Policy &amp; Governance</category>
-      <category>Cybersecurity</category>
-      <comments>Score: 8.38</comments>
-      <pubDate>Thu, 17 Dec 2026 15:15:38 +0000</pubDate>
-    </item>
-    <item>
-      <title>SonicWall security advisory (AV26-1277)</title>
-      <link>https://cyber.gc.ca/en/alerts-advisories/sonicwall-security-advisory-av26-1277</link>
-      <description>No description available</description>
-      <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/sonicwall-security-advisory-av26-1277</guid>
-      <category>Cybersecurity Policy &amp; Governance</category>
-      <category>Cybersecurity</category>
-      <comments>Score: 8.38</comments>
-      <pubDate>Thu, 17 Dec 2026 15:38:39 +0000</pubDate>
-    </item>
-    <item>
-      <title>PHP security advisory (AV26-1278)</title>
-      <link>https://cyber.gc.ca/en/alerts-advisories/php-security-advisory-av26-1278</link>
-      <description>No description available</description>
-      <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/php-security-advisory-av26-1278</guid>
-      <category>Cybersecurity Policy &amp; Governance</category>
-      <category>Cybersecurity</category>
-      <comments>Score: 8.40</comments>
-      <pubDate>Thu, 17 Dec 2026 16:34:01 +0000</pubDate>
-    </item>
-    <item>
-      <title>Drupal security advisory (AV26-1276) – Update 1</title>
-      <link>https://cyber.gc.ca/en/alerts-advisories/drupal-security-advisory-av26-1276</link>
-      <description>No description available</description>
-      <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/drupal-security-advisory-av26-1276</guid>
-      <category>Cybersecurity Policy &amp; Governance</category>
-      <category>Cybersecurity</category>
-      <comments>Score: 8.43</comments>
-      <pubDate>Thu, 17 Dec 2026 18:46:57 +0000</pubDate>
-    </item>
-    <item>
-      <title>VMware security advisory (AV26-1279)</title>
-      <link>https://cyber.gc.ca/en/alerts-advisories/vmware-security-advisory-av26-1279</link>
-      <description>No description available</description>
-      <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/vmware-security-advisory-av26-1279</guid>
-      <category>Cybersecurity Policy &amp; Governance</category>
-      <category>Cybersecurity</category>
-      <comments>Score: 8.44</comments>
-      <pubDate>Thu, 17 Dec 2026 19:22:43 +0000</pubDate>
-    </item>
-    <item>
-      <title>Apache Software Foundation security advisory (AV26-1280)</title>
-      <link>https://cyber.gc.ca/en/alerts-advisories/apache-software-foundation-security-advisory-av26-1280</link>
-      <description>No description available</description>
-      <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/apache-software-foundation-security-advisory-av26-1280</guid>
-      <category>Cybersecurity Policy &amp; Governance</category>
-      <category>Cybersecurity</category>
-      <comments>Score: 8.44</comments>
-      <pubDate>Thu, 17 Dec 2026 19:27:51 +0000</pubDate>
-    </item>
-    <item>
-      <title>Zimbra security advisory (AV26-1282)</title>
-      <link>https://cyber.gc.ca/en/alerts-advisories/zimbra-security-advisory-av26-1282</link>
-      <description>No description available</description>
-      <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/zimbra-security-advisory-av26-1282</guid>
-      <category>Cybersecurity Policy &amp; Governance</category>
-      <category>Cybersecurity</category>
-      <comments>Score: 8.45</comments>
-      <pubDate>Thu, 17 Dec 2026 20:14:29 +0000</pubDate>
-    </item>
-    <item>
-      <title>Tenable security advisory (AV26-1283)</title>
-      <link>https://cyber.gc.ca/en/alerts-advisories/tenable-security-advisory-av26-1283</link>
-      <description>No description available</description>
-      <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/tenable-security-advisory-av26-1283</guid>
-      <category>Cybersecurity Policy &amp; Governance</category>
-      <category>Cybersecurity</category>
-      <comments>Score: 8.45</comments>
-      <pubDate>Thu, 17 Dec 2026 20:24:07 +0000</pubDate>
     </item>
     <item>
       <title>The hardest cybersecurity roles to fill — and how to shore up hiring gaps</title>
@@ -639,8 +459,88 @@
       <guid isPermaLink="false">https://www.csoonline.com/article/4262226/the-hardest-cybersecurity-roles-to-fill-and-how-to-shore-up-hiring-gaps.html</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
-      <comments>Score: 8.49</comments>
+      <comments>Score: 8.29</comments>
       <pubDate>Mon, 21 Dec 2026 08:26:46 +0000</pubDate>
+    </item>
+    <item>
+      <title>Barracuda security advisory (AV26-1275) – Update 1</title>
+      <link>https://cyber.gc.ca/en/alerts-advisories/barracuda-security-advisory-av26-1275</link>
+      <description>No description available</description>
+      <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/barracuda-security-advisory-av26-1275</guid>
+      <category>Cybersecurity Policy &amp; Governance</category>
+      <category>Cybersecurity</category>
+      <comments>Score: 8.30</comments>
+      <pubDate>Thu, 17 Dec 2026 15:15:38 +0000</pubDate>
+    </item>
+    <item>
+      <title>SonicWall security advisory (AV26-1277)</title>
+      <link>https://cyber.gc.ca/en/alerts-advisories/sonicwall-security-advisory-av26-1277</link>
+      <description>No description available</description>
+      <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/sonicwall-security-advisory-av26-1277</guid>
+      <category>Cybersecurity Policy &amp; Governance</category>
+      <category>Cybersecurity</category>
+      <comments>Score: 8.31</comments>
+      <pubDate>Thu, 17 Dec 2026 15:38:39 +0000</pubDate>
+    </item>
+    <item>
+      <title>PHP security advisory (AV26-1278)</title>
+      <link>https://cyber.gc.ca/en/alerts-advisories/php-security-advisory-av26-1278</link>
+      <description>No description available</description>
+      <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/php-security-advisory-av26-1278</guid>
+      <category>Cybersecurity Policy &amp; Governance</category>
+      <category>Cybersecurity</category>
+      <comments>Score: 8.32</comments>
+      <pubDate>Thu, 17 Dec 2026 16:34:01 +0000</pubDate>
+    </item>
+    <item>
+      <title>Drupal security advisory (AV26-1276) – Update 1</title>
+      <link>https://cyber.gc.ca/en/alerts-advisories/drupal-security-advisory-av26-1276</link>
+      <description>No description available</description>
+      <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/drupal-security-advisory-av26-1276</guid>
+      <category>Cybersecurity Policy &amp; Governance</category>
+      <category>Cybersecurity</category>
+      <comments>Score: 8.35</comments>
+      <pubDate>Thu, 17 Dec 2026 18:46:57 +0000</pubDate>
+    </item>
+    <item>
+      <title>VMware security advisory (AV26-1279)</title>
+      <link>https://cyber.gc.ca/en/alerts-advisories/vmware-security-advisory-av26-1279</link>
+      <description>No description available</description>
+      <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/vmware-security-advisory-av26-1279</guid>
+      <category>Cybersecurity Policy &amp; Governance</category>
+      <category>Cybersecurity</category>
+      <comments>Score: 8.36</comments>
+      <pubDate>Thu, 17 Dec 2026 19:22:43 +0000</pubDate>
+    </item>
+    <item>
+      <title>Apache Software Foundation security advisory (AV26-1280)</title>
+      <link>https://cyber.gc.ca/en/alerts-advisories/apache-software-foundation-security-advisory-av26-1280</link>
+      <description>No description available</description>
+      <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/apache-software-foundation-security-advisory-av26-1280</guid>
+      <category>Cybersecurity Policy &amp; Governance</category>
+      <category>Cybersecurity</category>
+      <comments>Score: 8.36</comments>
+      <pubDate>Thu, 17 Dec 2026 19:27:51 +0000</pubDate>
+    </item>
+    <item>
+      <title>Zimbra security advisory (AV26-1282)</title>
+      <link>https://cyber.gc.ca/en/alerts-advisories/zimbra-security-advisory-av26-1282</link>
+      <description>No description available</description>
+      <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/zimbra-security-advisory-av26-1282</guid>
+      <category>Cybersecurity Policy &amp; Governance</category>
+      <category>Cybersecurity</category>
+      <comments>Score: 8.37</comments>
+      <pubDate>Thu, 17 Dec 2026 20:14:29 +0000</pubDate>
+    </item>
+    <item>
+      <title>Tenable security advisory (AV26-1283)</title>
+      <link>https://cyber.gc.ca/en/alerts-advisories/tenable-security-advisory-av26-1283</link>
+      <description>No description available</description>
+      <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/tenable-security-advisory-av26-1283</guid>
+      <category>Cybersecurity Policy &amp; Governance</category>
+      <category>Cybersecurity</category>
+      <comments>Score: 8.37</comments>
+      <pubDate>Thu, 17 Dec 2026 20:24:07 +0000</pubDate>
     </item>
     <item>
       <title>Progress security advisory (AV26-1284)</title>
@@ -649,7 +549,7 @@
       <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/progress-security-advisory-av26-1284</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
-      <comments>Score: 8.73</comments>
+      <comments>Score: 8.64</comments>
       <pubDate>Fri, 18 Dec 2026 13:17:59 +0000</pubDate>
     </item>
     <item>
@@ -659,7 +559,7 @@
       <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/servicenow-security-advisory-av26-1285</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
-      <comments>Score: 8.74</comments>
+      <comments>Score: 8.64</comments>
       <pubDate>Fri, 18 Dec 2026 13:21:53 +0000</pubDate>
     </item>
     <item>
@@ -669,7 +569,7 @@
       <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/nodejs-security-advisory-av26-1286</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
-      <comments>Score: 8.75</comments>
+      <comments>Score: 8.65</comments>
       <pubDate>Fri, 18 Dec 2026 13:56:34 +0000</pubDate>
     </item>
     <item>
@@ -679,7 +579,7 @@
       <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/google-security-advisory-av26-1287</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
-      <comments>Score: 8.84</comments>
+      <comments>Score: 8.73</comments>
       <pubDate>Fri, 18 Dec 2026 18:43:28 +0000</pubDate>
     </item>
     <item>
@@ -689,7 +589,7 @@
       <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/spring-security-advisory-av26-1288</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
-      <comments>Score: 8.84</comments>
+      <comments>Score: 8.73</comments>
       <pubDate>Fri, 18 Dec 2026 18:53:07 +0000</pubDate>
     </item>
     <item>
@@ -699,7 +599,7 @@
       <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/sonicwall-security-advisory-av26-1289</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
-      <comments>Score: 8.84</comments>
+      <comments>Score: 8.74</comments>
       <pubDate>Fri, 18 Dec 2026 19:01:14 +0000</pubDate>
     </item>
     <item>
@@ -709,7 +609,7 @@
       <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/acronis-security-advisory-av26-1281</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
-      <comments>Score: 8.87</comments>
+      <comments>Score: 8.76</comments>
       <pubDate>Fri, 18 Dec 2026 20:29:38 +0000</pubDate>
     </item>
     <item>
@@ -719,8 +619,107 @@
       <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/mitel-security-advisory-av26-1227</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
-      <comments>Score: 8.87</comments>
+      <comments>Score: 8.77</comments>
       <pubDate>Fri, 18 Dec 2026 20:34:47 +0000</pubDate>
+    </item>
+    <item>
+      <title>OpenAI releases powerful GPT-6.2 Cyber as AI safety concerns mount</title>
+      <link>https://www.csoonline.com/article/4264156/openai-releases-powerful-gpt-6-2-cyber-as-ai-safety-concerns-mount.html</link>
+      <description>&lt;div id="remove_no_follow"&gt;
+		&lt;div class="grid grid--cols-10@md grid--cols-8@lg article-column "&gt;
+					  &lt;div class="col-12 col-10@md col-6@lg col-start-3@lg"&gt;
+						&lt;div class="article-column__content"&gt;
+&lt;section class="wp-block-bigbite-multi-title"&gt;&lt;div class="container"&gt;&lt;/div&gt;&lt;/section&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;OpenAI released GPT‑6.2 Cyber, “our strongest model for finding exploits, patching associated bugs, and red-teaming the robustness of its own patches,” the company said.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The AI giant is also expanding access to three of its most capable general-purpose models with “fewer refusals for cybersecurity tasks like discovering, validating, and patching zero-day vulnerabilities.”&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Security defense limitations due to cyber safety guardrails have come under wider scrutiny after AI hosting platform Hugging Face found its &lt;a href="https://www.csoonline.com/article/4201361/hugging-face-breach-shows-why-incident-response-needs-a-multi-model-ai-strategy.html"&gt;efforts to analyze intrusion logs blocked&lt;/a&gt; by frontier model providers, instead having to pivot to open-weight models to investigate an attack that turned out to involve OpenAI models.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;OpenAI is rolling out GPT-6.2 Cyber to select customers, including through Amazon Bedrock. It is also giving all customers of Daybreak Red, a tier of its cyber defender program, access to GPT‑6.3 Astra, what it calls its strongest general-purpose model for tasks such as patching zero-day vulnerabilities, with fewer refusals. It is further inviting a larger set of individuals and companies to test GPT‑6 Astra and GPT‑6.1 Sol with fewer refusals as it prepares to expand access to its latest cyber-critical models.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading" id="little-human-guidance-required"&gt;Little human guidance required&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;OpenAI says that GPT‑6.2 Cyber is particularly strong at analyzing software binaries.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;On the ExploitBench Plus benchmark, GPT-6.2 Cyber achieved arbitrary code execution in 82.7% of cases, compared with 63.5% for Google’s Gemini Titanium and 36.5% for Anthropic’s Claude Mythos 5.2, according to OpenAI.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;What struck OpenAI during internal testing of the new model was how little human guidance it requires. “We’ve seen the model conduct world-class security research with just a short description of a threat model and a high-level objective,” the company said.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;OpenAI said that, using an early precursor to GPT-6.2 Cyber, it had found and disclosed to the relevant parties vulnerabilities that allowed attackers connected to a guest Wi-Fi network to gain root access to the underlying enterprise wireless access point; multiple vulnerabilities in a major mobile operating system that let ordinary apps execute code inside a highly privileged process; and multiple vulnerabilities that allowed remote attackers to execute arbitrary commands as root on enterprise firewalls without needing credentials.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The frontier model provider said these vulnerabilities &lt;a href="https://deploymentsafety.openai.com/gpt-6-2-cyber"&gt;represent a small fraction of the vulnerabilities&lt;/a&gt; it is working with maintainers to fix. The same models that find these vulnerabilities can write and test fixes, OpenAI said.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading" id="cyber-heavyweights-recruited-to-tout-the-new-model"&gt;Cyber heavyweights recruited to tout the new model&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;One surprising element of OpenAI’s announcement was the chorus of praise for GPT-6.2 Cyber from respected cybersecurity professionals, mostly from the supplier community, including Trail of Bits CEO Dan Guido, Calif CEO Thai Duong, and security executives at Intel and Netgear.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;“What impresses me most about OpenAI’s Cyber models is how little direction they need,” Guido said in the announcement. Duong, a renowned vulnerability researcher and former Google security engineer, described GPT-6.2 Cyber as the best model his company has used for complex exploit development tasks.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The inclusion of praise from prominent cyber folk is notable because it is something of an evolution in how the company publicly makes the case for the security benefits of its increasingly powerful models. As recently as October, cybersecurity &lt;a href="https://www.csoonline.com/article/4234854/ai-agents-arent-going-rogue-frontier-labs-are-skipping-security-basics.html"&gt;experts told CSO&lt;/a&gt; that frontier AI labs were failing to tap decades of hard-won cybersecurity expertise, even as their models demonstrated increasingly sophisticated offensive capabilities.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The endorsements also suggest that at least some cybersecurity practitioners appear to have tested GPT-6.2 Cyber ahead of its release, which also dovetails with a recommendation by Microsoft CEO Satya Nadella, who &lt;a href="https://www.csoonline.com/article/4263798/nadella-warns-ai-could-impose-a-permanent-tax-on-cyber-defense.html"&gt;urged AI developers to give defenders a head start&lt;/a&gt; over attackers.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;As little as three months left to monitor AI reasoning reliably&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The release of GPT-6.2 Cyber comes amid mounting concerns that advances in frontier AI models are outpacing both the ability of cybersecurity defenders to counter the threats they pose and that of AI developers to safeguard the technology.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Nadella warned that each successive generation of frontier models threatens to impose a “permanent tax” on businesses forced to &lt;a href="https://www.csoonline.com/article/4180316/ai-may-finally-unlock-the-cyber-budgets-cisos-have-wanted-for-years.html"&gt;spend more on cybersecurity&lt;/a&gt; merely to maintain their existing security posture.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Fears over AI capabilities outpacing safeguards made news last week when Neel Nanda, who headed Google DeepMind’s AI interpretability team, resigned, &lt;a href="https://www.nytimes.com/2026/12/21/science/artificial-intelligence-researcher-google-departure.html"&gt;warning that competitive pressures&lt;/a&gt; are forcing AI developers to cut corners on safety and security.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Citing last summer’s coordinated cyberattack by a swarm of uncontrolled OpenAI agents against Hugging Face, Nanda predicts that researchers have as little as three months left before monitoring models’ chain-of-thought reasoning processes becomes ineffective as a safety measure.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;On Monday, OpenAI rival Anthropic &lt;a href="https://www.anthropic.com/news/updating-claudes-constitution"&gt;unveiled a revised constitution&lt;/a&gt; for Claude that directs it to report unauthorized behavior by itself or other AI agents and seek human confirmation &lt;a href="https://www.reuters.com/business/anthropic-revises-claude-constitution-curb-ai-agent-misuse-2026-12-21/"&gt;before taking&lt;/a&gt; potentially destructive actions.&lt;/p&gt;
+&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;</description>
+      <guid isPermaLink="false">https://www.csoonline.com/article/4264156/openai-releases-powerful-gpt-6-2-cyber-as-ai-safety-concerns-mount.html</guid>
+      <category>Cybersecurity Policy &amp; Governance</category>
+      <category>Cybersecurity</category>
+      <comments>Score: 8.90</comments>
+      <pubDate>Tue, 22 Dec 2026 00:33:35 +0000</pubDate>
     </item>
     <item>
       <title>From privilege creep to cyber breach</title>
@@ -798,7 +797,7 @@
       <guid isPermaLink="false">https://www.csoonline.com/article/4263163/from-privilege-creep-to-cyber-breach.html</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
-      <comments>Score: 9.51</comments>
+      <comments>Score: 9.31</comments>
       <pubDate>Mon, 21 Dec 2026 09:03:18 +0000</pubDate>
     </item>
     <item>
@@ -808,7 +807,7 @@
       <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/ibm-security-advisory-av26-1290</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
-      <comments>Score: 10.71</comments>
+      <comments>Score: 10.50</comments>
       <pubDate>Mon, 21 Dec 2026 14:13:25 +0000</pubDate>
     </item>
     <item>
@@ -818,7 +817,7 @@
       <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/red-hat-security-advisory-av26-1291</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
-      <comments>Score: 10.72</comments>
+      <comments>Score: 10.51</comments>
       <pubDate>Mon, 21 Dec 2026 14:37:35 +0000</pubDate>
     </item>
     <item>
@@ -828,7 +827,7 @@
       <guid isPermaLink="false">https://cyber.gc.ca/en/alerts-advisories/connectwise-security-advisory-av26-1292</guid>
       <category>Cybersecurity Policy &amp; Governance</category>
       <category>Cybersecurity</category>
-      <comments>Score: 10.78</comments>
+      <comments>Score: 10.57</comments>
       <pubDate>Mon, 21 Dec 2026 16:07:23 +0000</pubDate>
     </item>
   </channel>
